@@ -37,7 +37,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))   # release_checks, cleanup
-CONFIG = ROOT / ".github" / "blueprint.toml"
+# Im Blueprint selbst gilt dessen eigene Konfiguration (Version in .github/blueprint/VERSION), in Projekten blueprint.toml
+CONFIG = ROOT / ".github" / ("blueprint-repo.toml" if (ROOT / ".github" / "blueprint-repo.toml").exists() else "blueprint.toml")
 SEMVER = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-[0-9A-Za-z.-]+)?$")
 UNRELEASED = "## [Unveröffentlicht]"
 SEC_START, SEC_END = "<!-- blueprint:versionen -->", "<!-- /blueprint:versionen -->"
@@ -342,6 +343,40 @@ def release_gate(cfg: dict) -> tuple[str, str]:
                        "(z. B. [\"pruefungen\"]) oder die Ausnahme in versionierung.ohne_pruefung begründen.")
 
 
+def sbom_file(repo: str, folder: Path) -> Path | None:
+    """SBOM (SPDX) aus dem Abhängigkeitsgraphen von GitHub; None, wenn sie nicht verfügbar ist."""
+    r = gh("api", f"repos/{repo}/dependency-graph/sbom", check_ok=False)
+    if r.returncode != 0:
+        print(f"::warning title=SBOM::nicht verfügbar ({(r.stderr or r.stdout).strip()[:200]}) – Abhängigkeitsgraph eingeschaltet?")
+        return None
+    try:
+        data = json.loads(r.stdout).get("sbom")
+    except ValueError:
+        data = None
+    if not data:
+        print("::warning title=SBOM::leere Antwort – keine SBOM angehängt")
+        return None
+    target = folder / "sbom.spdx.json"
+    target.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return target
+
+
+def start_after_release(cfg: dict, tag: str) -> list[str]:
+    """Workflows aus versionierung.nach_release per workflow_dispatch mit der Eingabe «tag» starten (#46).
+    Ein mit dem GITHUB_TOKEN angelegtes Release löst «release: published» nicht aus; workflow_dispatch schon.
+    Fehler sind nur Warnungen – das Release steht bereits. → Liste der gestarteten Workflows."""
+    started = []
+    ref = cfg.get("repository", {}).get("standard_branch", "main") or "main"
+    for name in cfg.get("versionierung", {}).get("nach_release", []):
+        r = gh("workflow", "run", name, "--ref", ref, "-f", f"tag={tag}", check_ok=False)
+        if r.returncode == 0:
+            started.append(name)
+            print(f"✓ Workflow «{name}» für {tag} gestartet")
+        else:
+            print(f"::warning title=Nach dem Release::Workflow «{name}» nicht gestartet: {r.stderr.strip()}")
+    return started
+
+
 def github_release(cfg: dict, sha: str, backfill: bool) -> None:
     repo = os.environ["GH_REPO"]
     text = changelog()
@@ -389,6 +424,11 @@ def github_release(cfg: dict, sha: str, backfill: bool) -> None:
         raise RuntimeError("Prüfung fehlgeschlagen: " + "; ".join(errors))
     with tempfile.TemporaryDirectory() as tmp:
         files, extra = release_files(cfg, run_ids, Path(tmp))
+        if cfg.get("release_dateien", {}).get("sbom", True):
+            sbom = sbom_file(repo, Path(tmp))
+            if sbom:
+                files.append(sbom)
+                extra = "\n\n".join(e for e in (extra, "Stückliste der Abhängigkeiten: `sbom.spdx.json` (SPDX, aus dem Abhängigkeitsgraphen von GitHub).") if e)
         body = notes(text, version) or unreleased_text(text) or "–"
         if extra:
             body += "\n\n---\n\n" + extra
@@ -397,6 +437,7 @@ def github_release(cfg: dict, sha: str, backfill: bool) -> None:
             args.append("--prerelease")
         gh(*args, *map(str, files))
     print(f"::notice title=Release angelegt::Tag v{version} und «{title(cfg, version)}» auf {sha[:7]}")
+    start_after_release(cfg, f"v{version}")
     if "-" not in version and cfg.get("versionierung", {}).get("vorabversionen_aufraeumen", False):
         import cleanup  # noqa: E402  (liegt neben diesem Skript)
         try:

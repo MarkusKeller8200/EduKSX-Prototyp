@@ -53,6 +53,7 @@ sicherheit_versionstabelle = "auto"
 # Abschnitt «Geltungsbereich» in SECURITY.md: was nicht dazugehört, z. B. ["Plugins von Dritten",
 # "Warnungen von SmartScreen/Gatekeeper wegen fehlender Signatur"]; leer = kein Abschnitt
 sicherheit_nicht_im_bereich = []
+nur_doku = false                  # reines Dokumentations-Repository: tests/test_dokumente.py (Links, Geheimnisse), nur Linux
 
 [repository]
 # «oeffentlich» oder «privat». Geändert wird die Sichtbarkeit NUR mit «apply.py --sichtbarkeit» (Schutz vor
@@ -90,6 +91,9 @@ titel = ""                        # leer = projekt.name
 untertitel = ""                   # leer = repository.beschreibung
 farbe = "#0b3d63"                 # Hintergrund
 akzent = "#f2b705"
+# Farben: «marke» setzt eine Voreinstellung, z. B. "eduksx" (CI MarKusSXCH: Fläche #151b24, Akzent Orange #ff8a00);
+# leer = neutral (Navy/Gelb). farbe/akzent überschreiben die Voreinstellung, ausser sie stehen auf der neutralen Vorgabe.
+marke = ""
 
 [issues]
 # Auswahl «Bereich» in den Vorlagen
@@ -154,6 +158,10 @@ nachtragen_datei = ""
 # Nach einer finalen Version die Release-Einträge ihrer Vorabversionen (X.Y.Z-beta.N) samt Dateien entfernen;
 # Tags bleiben. Empfohlen für Desktop-Anwendungen mit Beta-Installern (wie TagStudio).
 vorabversionen_aufraeumen = false
+# Workflows (Name oder Datei), die nach einem neuen Release starten sollen, z. B. ["paket"] für ein npm-Paket am
+# Release. Sie brauchen «workflow_dispatch» mit der Eingabe «tag» (z. B. v0.2.0). Nötig, weil ein Release, das
+# «release» mit dem GITHUB_TOKEN anlegt, «on: release: published» nicht auslöst (#46).
+nach_release = []
 
 [release_dateien]
 # Dateien am Release, vor allem Installer von Desktop-Anwendungen. Ein Workflow aus versionierung.release_nach lädt
@@ -162,6 +170,8 @@ vorabversionen_aufraeumen = false
 artefakte = []                    # Namensmuster der Artefakte, z. B. ["installer-*", "app-*.zip"]
 pruefsummen = true                # SHA256SUMS.txt beilegen
 virustotal = false                # Dateien bei VirusTotal prüfen (Secret VIRUSTOTAL_API_KEY); Funde halten das Release an
+sbom = true                       # SBOM (SPDX) aus dem Abhängigkeitsgraphen von GitHub als sbom.spdx.json anhängen
+herkunftsnachweis = "auto"        # Herkunftsnachweis der Installer (gh attestation verify); auto = öffentlich (privat: Enterprise)
 
 [installer]
 # Workflow «installer» (Desktop): baut die Installer, lädt sie als Artefakte «installer-<System>» hoch; release.yml hängt
@@ -224,6 +234,11 @@ projekt_kopie = false             # Kopien als claude/uebergabe.md und claude/pr
 konzepte = true                   # docs/KONZEPT-VORLAGE.md (Verbindlichkeitsstufen BESCHLOSSEN/EMPFOHLEN/OFFEN/ZU PRÜFEN)
 regeln = ["Nichtziel: kein produktiver Betrieb und keine echten Personendaten (nur erfundene Testdaten)", "Nichtziel: kein gemeinsamer Code für Module (gehört nach EduKSX-Core)", "Nichtziel: kein Ersatz für die Modul-Repositorys: übernommene Prototypen werden dort neu umgesetzt"] # eigene Leitplanken für AGENTS.md, z. B. ["Keine neue Pflicht-Abhängigkeit im Kern"]
 team = false                      # Entwicklungsteam als Subagents in .claude/agents/ (hier nicht genutzt)
+ohne_rollen = []                  # Rollen weglassen, z. B. ["ui-designer"] für reine API-Repositorys; nur_doku: ohne Datenbank/Oberfläche
+# Agent Team (experimentell, nur mit team = true): .claude/settings.json schaltet CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS
+# ein; die Rollen oben arbeiten dann als Teammates parallel und schreiben sich gegenseitig. Kostet deutlich mehr Tokens;
+# benannte Subagents starten dann als Teammates. CLAUDE.md erhält den Abschnitt «Entwicklungsteam» mit den Regeln.
+agent_team = false
 
 [betrieb]
 # Projekteigenheit: bewusst keine DEV/TEST/PROD-Umgebungen – Prototypen laufen nur als Testseiten auf GitHub Pages
@@ -371,3 +386,21 @@ platzhalter = false
 # url = "https://example.org/github-hook"
 # ereignisse = ["issues", "pull_request", "release"]
 # secret_env = "WEBHOOK_SECRET"
+
+[datenschutz]
+# Aus der Start-Checkliste (Fragen «Daten», «Schutzbedarf», «Nutzer»/«Organ»). Ab «Personendaten» entsteht
+# docs/DATENSCHUTZ.md mit offenen Punkten (Datenfluss, Aufbewahrung, Zugriffe, Drittanbieter/KI, Backups); bei
+# «besonders schützenswert» oder öffentlichen Organen zusätzlich ein Issue «DSFA bzw. Vorabkontrolle klären».
+# Der Blueprint sagt nichts über Datenschutzkonformität aus – das ist Aufgabe des Projekts.
+daten = ""                        # "keine Personendaten", "Personendaten" oder "besonders schützenswert"; leer = nicht erhoben
+schutzbedarf = ""                 # "öffentlich", "intern", "vertraulich", "geheim"
+recht = []                        # anwendbares Recht, z. B. ["IDG (Kanton Zürich)"] oder ["DSG"]
+oeffentliches_organ = false       # Anwendung für ein öffentliches Organ (Schule, Gemeinde, Kanton, Bund)
+
+[einstellungen]
+# Workflow «Einstellungen anwenden»: setzt die Repository-Einstellungen dieser Datei auf GitHub, sobald sie auf main
+# geändert wird (oder von Hand). Keine Durchsetzung nach Zeitplan. Braucht das Secret BLUEPRINT_ADMIN_TOKEN
+# (Fine-grained PAT nur für dieses Repository: «Administration» und «Issues» je Read and write) – ohne Secret nur ein
+# Hinweis. Lokal geht weiterhin «apply.py --ziel ../projekt».
+workflow = true
+blueprint = ""                    # Quelle des Blueprints (owner/name), leer = MarkusKeller8200/my-github-blueprint
