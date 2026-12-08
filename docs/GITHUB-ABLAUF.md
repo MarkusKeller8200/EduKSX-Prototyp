@@ -61,7 +61,9 @@ eines Issues ist keine Release-Freigabe.
 3. Der Workflow **release** läuft bei jedem Push auf main. Gibt es für die Version schon einen Tag oder fehlt der
    Abschnitt im CHANGELOG, endet er nach wenigen Sekunden. Sonst wartet er, bis die konfigurierten Workflows für
    diesen Commit grün sind (`release_nach`), und legt Tag `v0.2.0` und das GitHub-Release «EduKSX-Prototyp 0.2.0»
-   mit dem Text aus dem CHANGELOG an. Vorabversionen werden als Pre-Release markiert.
+   mit dem Text aus dem CHANGELOG an. Vorabversionen werden als Pre-Release markiert. Danach startet er die Workflows
+   aus `nach_release` (z. B. ein Paket oder Deployment) mit der Eingabe `tag`. Ein Workflow mit
+   `on: release: published` allein startet nicht, weil das Release mit dem `GITHUB_TOKEN` entsteht.
 4. Ist ein Workflow nicht grün (z. B. Formatfehler), entsteht kein Tag. Der nächste grüne Push auf main – etwa die
    Korrektur – holt das Release nach. Von Hand: Actions → release → Run workflow.
 5. Den Meilenstein schliessen und den nächsten anlegen.
@@ -70,7 +72,10 @@ eines Issues ist keine Release-Freigabe.
 `release_nach` baut die Dateien und lädt sie mit `actions/upload-artifact` hoch, z. B. als `installer-windows` und
 `installer-macos`. Der Workflow **release** holt die Artefakte mit passendem Namen (`artefakte = ["installer-*"]`) aus
 genau diesen Läufen, legt `SHA256SUMS.txt` dazu und prüft die Dateien auf Wunsch bei VirusTotal (Secret
-`VIRUSTOTAL_API_KEY`). Meldet ein Scanner etwas, entsteht **kein** Release. Mit
+`VIRUSTOTAL_API_KEY`). Meldet ein Scanner etwas, entsteht **kein** Release. Jedes Release erhält ausserdem
+`sbom.spdx.json` (Stückliste der Abhängigkeiten aus dem Abhängigkeitsgraphen von GitHub, `release_dateien.sbom`);
+Installer öffentlicher Repositorys bekommen einen Herkunftsnachweis, prüfbar mit
+`gh attestation verify DATEI --repo MarkusKeller8200/EduKSX-Prototyp` (`release_dateien.herkunftsnachweis`). Mit
 `versionierung.vorabversionen_aufraeumen = true` verschwinden nach einer finalen Version die Release-Einträge ihrer
 Vorabversionen von der Releases-Seite; die Tags bleiben. Bei finalen Versionen führt
 `release.py set` die Tabelle «Unterstützte Versionen» in `SECURITY.md` nach.
@@ -116,39 +121,53 @@ https://github.com/<owner>/<repo>/issues/new?template=feature_request.yml&title=
 
 ## 5. Umgebungen, Secrets und Zugänge
 
-- Umgebungen: **test** rollt automatisch ab `main` aus. **produktion** rollt nur nach Freigabe aus, und nur ab
-  `main` bzw. Tags `v*`.
+**Entwicklung, Test und Produktion** (`[betrieb]` in `.github/blueprint.toml`):
+
+Keine getrennten Umgebungen ([betrieb] umgebungen = []); es gibt nur den lokalen Stand und das Release.
+
 - Nicht geheime Werte sind Variablen (`APP_URL`, `DEPLOY_HOST` …). Geheime Werte sind Secrets der Umgebung
   (`DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`). Geheime Werte gehören nie in Dateien des Repositorys.
 - Deploy-Keys gelten nur für dieses Repository und sind, wo möglich, nur lesend. Der private Teil liegt nur dort, wo
   er gebraucht wird, z. B. auf dem Server.
 - KI-Agenten (Claude, Copilot) halten sich an `AGENTS.md` bzw. `.github/copilot-instructions.md`.
+- Repository-Einstellungen stehen in `.github/blueprint.toml`; nach dem Merge setzt sie der Workflow «Einstellungen
+  anwenden» (Secret `BLUEPRINT_ADMIN_TOKEN`). Einrichten und Liste «Von Hand»:
+  [ANLEITUNG-EINSTELLUNGEN.md](https://github.com/MarkusKeller8200/my-github-blueprint/blob/main/ANLEITUNG-EINSTELLUNGEN.md)
+  im Blueprint.
 
 ## 6. Prüfungen, Sicherheit und Pflege
 
 Alle Workflows bleiben in jedem Projekt gleich; was sie tun, steht in `.github/blueprint.toml`. Ohne Eintrag passiert
 nichts.
 
-| Workflow | Was | Schalter |
-| --- | --- | --- |
-| **pruefungen** | Prüfbefehl auf allen Zielsystemen; fehlgeschlagene Tests als Anmerkung (JUnit-XML von pytest, PHPUnit, Jest, Vitest, Maven, Playwright oder Textausgabe). Reine Doku-Änderungen überspringen die Tests, der Job `pruefungen` bleibt grün (Pflichtprüfung, `release_nach`). | `[ci]` |
-| **CodeQL erweitert** | Code Scanning; Funde zusätzlich als Issues (`fehler`, `sicherheit`, `codeql`, `triage`, nächster Patch-Meilenstein). Behobene Funde schliessen ihr Issue. Ersetzt das Standard-Setup. PHP unterstützt CodeQL nicht. | `[codeql]` |
-| **Fremdkomponenten prüfen** | Monatlich: neue Versionen, Lizenzwechsel, archivierte Repositorys der verwendeten Bibliotheken (pypi, npm, Composer, NuGet, crates, GitHub) als ein Issue zum Abhaken. | `[fremdkomponenten]` |
-| **Aufräumen** | Wöchentlich alte Workflow-Durchläufe löschen; von Hand erledigte Vorabversionen. | `[aufraeumen]` |
+| Workflow                    | Was                                                                                                                                                                                                                                                                                                                                                                                                                                          | Schalter             |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| **pruefungen**              | Prüfbefehl auf allen Zielsystemen; fehlgeschlagene Tests als Anmerkung (JUnit-XML von pytest, PHPUnit, Jest, Vitest, Maven, Playwright oder Textausgabe). Reine Doku-Änderungen überspringen die Tests, der Job `pruefungen` bleibt grün (Pflichtprüfung, `release_nach`).                                                                                                                                                                   | `[ci]`               |
+| **CodeQL erweitert**        | Code Scanning; Funde zusätzlich als Issues (`fehler`, `sicherheit`, `codeql`, `triage`, nächster Patch-Meilenstein). Behobene Funde schliessen ihr Issue. Bewusst akzeptierte Funde: Issue als «Nicht geplant» schliessen, dann wird es nicht neu angelegt. Ersetzt das Standard-Setup. PHP unterstützt CodeQL nicht. Reine Doku-Änderungen überspringen die Analyse (der Job `plan` bleibt grün); der wöchentliche Lauf prüft weiter alles. | `[codeql]`           |
+| **Fremdkomponenten prüfen** | Monatlich: neue Versionen, Lizenzwechsel, archivierte Repositorys der verwendeten Bibliotheken (pypi, npm, Composer, NuGet, crates, GitHub) als ein Issue zum Abhaken.                                                                                                                                                                                                                                                                       | `[fremdkomponenten]` |
+| **Konformität prüfen**      | Monatlich die Pflichtregeln des Blueprints: About (Beschreibung, Website, Topics), README/CONTRIBUTING/SECURITY/CODE_OF_CONDUCT, Formulare, Labels und Meilensteine, Versionierung, Umgebungen, KI-Übergabe. Abweichungen in einem Issue (Label `blueprint`), das sich schliesst, sobald alles erfüllt ist.                                                                                                                                  | `[konformitaet]`     |
+| **Aufräumen**               | Wöchentlich alte Workflow-Durchläufe löschen; von Hand erledigte Vorabversionen.                                                                                                                                                                                                                                                                                                                                                             | `[aufraeumen]`       |
+
+**Regel – reine Doku-Änderungen:** Ändert ein Pull Request bzw. Push nur Dokumentation (`*.md`, `docs/**`, `LICENSE`,
+`.github/ISSUE_TEMPLATE/**`; anpassbar mit `doku_muster`), laufen weder Tests noch CodeQL-Analyse. Übersprungen wird im
+Job `plan`, nie mit `paths-ignore`: Ein ganz ausbleibender Workflow meldet keinen Status, und eine Pflichtprüfung würde den
+Merge blockieren. Als Pflichtprüfung taugen deshalb `pruefungen` bzw. `plan`, nicht die Analyse-Jobs `CodeQL · …`
+(übersprungen bzw. je nach Sprache verschieden benannt). Schalter: `nur_doku_ueberspringen` in `[ci]` und `[codeql]`.
 
 **Desktop und Web** (`projekt.art`):
 
-| | Web | Desktop |
-| --- | --- | --- |
-| «Fehler melden» | Browser / Gerät, Umgebung (Produktion, Test) | Betriebssystem, Variante (Installer, Portable, Quellcode), Protokolldatei |
-| pruefungen | ubuntu-latest | windows-latest, macos-latest (bei Vorabversionen optional nur eines) |
-| Release | `release_nach = ["deploy"]`, meist ohne Dateien | `release_nach = ["pruefungen", "installer"]`, `artefakte = ["installer-*"]`, Prüfsummen, VirusTotal |
-| SECURITY.md | aktueller Stand | Tabelle «Unterstützte Versionen» |
-| Oberflächentests | Playwright im `befehl` | unter Linux mit `virtueller_bildschirm = true` |
+|                  | Web                                             | Desktop                                                                                             |
+| ---------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| «Fehler melden»  | Browser / Gerät, Umgebung (Produktion, Test)    | Betriebssystem, Variante (Installer, Portable, Quellcode), Protokolldatei                           |
+| pruefungen       | ubuntu-latest                                   | windows-latest, macos-latest (bei Vorabversionen optional nur eines)                                |
+| Release          | `release_nach = ["deploy"]`, meist ohne Dateien | `release_nach = ["pruefungen", "installer"]`, `artefakte = ["installer-*"]`, Prüfsummen, VirusTotal |
+| SECURITY.md      | aktueller Stand                                 | Tabelle «Unterstützte Versionen»                                                                    |
+| Oberflächentests | Playwright im `befehl`                          | unter Linux mit `virtueller_bildschirm = true`                                                      |
 
 **Fremdkomponenten:** Die Liste (Standard `docs/third-party.json`) entsteht beim Anwenden aus den Paketdateien bzw.
 mit `python3 .github/blueprint/third_party.py --erfassen`. Danach je Eintrag Verwendung, Lizenz und Link ergänzen –
-die Liste eignet sich auch als Quelle für eine Lizenzübersicht in der Anwendung. Neue Stände aus dem Issue übernimmt
+daraus entsteht die Lizenzübersicht `docs/LIZENZEN.md` (`third_party.py --lizenzen`, mit Feld «vermarkten»: ja, nein,
+prüfen); die monatliche Prüfung meldet, wenn sie veraltet ist. Neue Stände aus dem Issue übernimmt
 `third_party.py --apply datei.json`.
 
 **Übergabe zwischen Chats** (`[agenten]`): `CLAUDE.md` zeigt den Einstieg, `docs/UEBERGABE.md` den Stand für den
