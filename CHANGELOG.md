@@ -111,6 +111,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   Aufruf per Name aus der Adresse; Sign-Filter `sauber()` ohne HTML-Parser (erlaubte Tags fest, Text immer escaped);
   Codex-Generator entfernt `<script>` unabhängig von Gross-/Kleinschreibung. Lokale CodeQL-Analyse ohne Funde, Anzeige
   unverändert – EduKSX-Flow 0.6.2, EduKSX-Staffing 0.2.2, EduKSX-Sign 0.2.2, EduKSX-Time 0.4.2, EduKSX-Codex 0.41.2.
+- **Blueprint 0.8.1 nachgeführt (08.12.2026, #135):** Laufzeitdateien und Workflows von Blueprint 0.6.1 auf 0.8.1
+  (f29e22a): «Konformität prüfen» läuft auch nach Update-PRs und meldet an den Blueprint (`[konformitaet] melden`),
+  CodeQL erweitert legt verworfene Funde nicht neu an, bestehende Rulesets werden ergänzt; neue Einstellung
+  `[ci] umgebung`. Alter Repo-Name in Issue-Vorlage, CONTRIBUTING und SECURITY korrigiert, `docs/GITHUB-ABLAUF.md`
+  auf die aktuelle Vorlage.
 - **Einstellungen per Action (23.11.2026):** Blueprint 62cb40d mit Workflow «Einstellungen anwenden»
   (`einstellungen.yml`): Repository-Einstellungen aus `.github/blueprint.toml` werden nach dem Merge auf main gesetzt;
   braucht das Secret `BLUEPRINT_ADMIN_TOKEN`. Blueprint-Skripte lesen `gh`-Ausgaben immer als UTF-8.
