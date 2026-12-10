@@ -8,6 +8,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- **Fremdkomponenten aktualisiert (10.12.2026, #125):** Scalar 1.87.0 (MIT) und Swagger UI 5.36.0 (Apache-2.0) in den
+  Entwicklerbereichen; EduKSX-Flow 0.17.4, Staffing 0.2.3, AI 0.1.2, Codex 0.41.3, Sign 0.2.3 und Time 0.4.3.
 - **EduKSX-Flow 0.17.3 (10.12.2026, #119, #121):** Entscheide E21 (Review nur bei geändertem Paragrafen) und E23
   (Merkblätter von Behörden in EduKSX-Codex) beschlossen und auf der Seite «Rechtsgrundlagen» vermerkt; Issues
   #107–#122 nachgetragen.

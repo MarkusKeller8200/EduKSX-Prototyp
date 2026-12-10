@@ -8,7 +8,7 @@
   "use strict";
 
   const D = window.AI_DATEN;
-  const VERSION = "0.1.1";
+  const VERSION = "0.1.2";
   const EINSTIEG = "https://markuskeller8200.github.io/EduKSX-Prototyp/"; // Einstiegsseite aller Prototypen
   const SPEICHER = "eduksx-ai-v1";
   const VERGLEICH = "https://www.openstream.ch/vergleich-ki-anbieter-schweiz/";
