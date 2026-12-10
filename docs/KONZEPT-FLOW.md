@@ -170,7 +170,7 @@ und Aufgabenbereichen (gruppiert nach Hauptbereichen), je mit Kürzel/Nr., Bezei
 | E15 | Wohin gehört das Funktionendiagramm? | Flow / EduKSX-Core / eigenes Modul (EduKSX-Competence bzw. EduKSX-Organization) | eigenes Modul **EduKSX-Organization** (Funktionendiagramm, Organigramm, Stellenbeschreibungen); Flow, Staffing, Ident nutzen es. Im Prototyp bleibt es vorerst in Flow; Modulname ZU PRÜFEN | BESCHLOSSEN 24.11.2026 |
 | E16 | Aufgabenbereiche (23 Hauptbereiche) als Nummerierung des Funktionendiagramms | ersetzen / zuordnen | zuordnen: Aufgaben behalten ihre Nr., gruppiert nach Hauptbereich (0.9.0); Zuordnung der Muster-Nummern ZU PRÜFEN | BESCHLOSSEN 24.11.2026 |
 | E17 | Zeitpunkte und Intervalle steuern die Auswahl der Zeitregeln im Kalender | ja / nein | ja (0.9.0) | BESCHLOSSEN 24.11.2026 |
-| E19 | Periode und Intervall | zusammenlegen / getrennt mit Verknüpfung | getrennt: Intervall = Zeitregel im Kalender (wann genau), Periode = Häufigkeit pro Jahr für Planung und Berechnung (Wert); Intervall verweist auf eine Periode. Mehrjährige Perioden (2J–5J) als Wiederholung «alle n Jahre ab Jahr» im Kalender (0.14.0; während Abwesenheit der Projektleitung umgesetzt, zur Bestätigung) | EMPFOHLEN |
+| E19 | Periode und Intervall | zusammenlegen / getrennt mit Verknüpfung | getrennt: Intervall = Zeitregel im Kalender (wann genau), Periode = Häufigkeit pro Jahr für Planung und Berechnung (Wert); Intervall verweist auf eine Periode. Mehrjährige Perioden (2J–5J) als Wiederholung «alle n Jahre ab Jahr» im Kalender (0.14.0) | BESCHLOSSEN 10.12.2026 |
 | E18 | Plausibilitätsprüfung (fehlender Entscheid, fehlende Ausführung, Konflikt, Funktionstrennung) | Stufe 2 / 3 | Stufe 3 | EMPFOHLEN |
 
 ## 5b. Rechtsgrundlagen aus EduKSX-Codex (0.17.0)
@@ -228,11 +228,11 @@ Befunde aus dem Abgleich (für Codex):
 
 | Nr. | Frage | Optionen | Empfehlung | Status |
 |---|---|---|---|---|
-| E20 | Wer führt Erlasse und Fassungen? | Flow / Codex | Codex führt, Flow speichert nur Verweis, Stelle und geprüfte Fassung | EMPFOHLEN |
+| E20 | Wer führt Erlasse und Fassungen? | Flow / Codex | Codex führt, Flow speichert nur Verweis, Stelle und geprüfte Fassung | BESCHLOSSEN 10.12.2026 |
 | E21 | Wann wird ein Review fällig? | jede neue Fassung des Erlasses / nur wenn die zitierte Stelle geändert hat | **nur wenn der zitierte Paragraf geändert hat.** Setzt voraus, dass Codex Unterschiede je § liefert (Codex-Konzept «Textfassung», bisher OFFEN – wird damit Voraussetzung). Schritte ohne Stellenangabe: jede Fassung des Erlasses gilt als Änderung (ZU PRÜFEN). Im Prototyp ohne §-Unterschiede nur auf Erlass-Ebene simuliert (#119) | BESCHLOSSEN 24.11.2026 |
-| E22 | Wer erhält den Prüfauftrag? | Prozessverantwortliche der Vorlage / Empfänger aus Codex (CDX-F-32) | Prozessverantwortliche (E5); Codex informiert weiterhin seine eigenen Empfänger | EMPFOHLEN |
+| E22 | Wer erhält den Prüfauftrag? | Prozessverantwortliche der Vorlage / Empfänger aus Codex (CDX-F-32) | Prozessverantwortliche (E5); Codex informiert weiterhin seine eigenen Empfänger | BESCHLOSSEN 10.12.2026 |
 | E23 | Merkblätter und Arbeitshilfen von Behörden (VSA, SUVA, Gemeindeamt) in Codex aufnehmen? | ja, als eigene Klasse / nein, bleibt Freitext in Flow | **ja** – in Codex aufnehmen; Einordnung in die Quellenklassen A–F von Codex ZU PRÜFEN; Flow verweist dann auch bei Merkblättern auf Codex (#121) | BESCHLOSSEN 24.11.2026 |
-| E24 | Gemeindeeigene Erlasse | in Flow als Freitext / über die kommunale Sammlung in Codex | über Codex (kommunale Sammlung der Organisation); löst die meisten «ZU PRÜFEN» | EMPFOHLEN |
+| E24 | Gemeindeeigene Erlasse | in Flow als Freitext / über die kommunale Sammlung in Codex | über Codex (kommunale Sammlung der Organisation); löst die meisten «ZU PRÜFEN» | BESCHLOSSEN 10.12.2026 |
 
 ## 6. Issues
 
@@ -250,15 +250,16 @@ Nachgetragen am 24.11.2026; umgesetzte Stände stehen auf `_3 Beta-Test` (Testli
 | [#114](https://github.com/MarkusKeller8200/EduKSX-Prototyp/issues/114) | 0.15.0: Stufe 3 – Prozesslenkung, Reviews, Prozesslandkarte | Beta-Test |
 | [#115](https://github.com/MarkusKeller8200/EduKSX-Prototyp/issues/115) | 0.16.0: Stufe 3 – Rechtsgrundlagen, Versionsvergleich, Vorlagenbibliothek | Beta-Test |
 | [#116](https://github.com/MarkusKeller8200/EduKSX-Prototyp/issues/116) | 0.17.0: Rechtsgrundlagen aus EduKSX-Codex | Beta-Test |
-| [#117](https://github.com/MarkusKeller8200/EduKSX-Prototyp/issues/117) | Entscheid E19: Periode und Intervall: getrennt mit Verknüpfung? | zu entscheiden |
-| [#118](https://github.com/MarkusKeller8200/EduKSX-Prototyp/issues/118) | Entscheid E20: Wer führt Erlasse und Fassungen – Codex oder Flow? | zu entscheiden |
+| [#117](https://github.com/MarkusKeller8200/EduKSX-Prototyp/issues/117) | Entscheid E19: Periode und Intervall: getrennt mit Verknüpfung? | beschlossen 10.12.2026 |
+| [#118](https://github.com/MarkusKeller8200/EduKSX-Prototyp/issues/118) | Entscheid E20: Wer führt Erlasse und Fassungen – Codex oder Flow? | beschlossen 10.12.2026 |
 | [#119](https://github.com/MarkusKeller8200/EduKSX-Prototyp/issues/119) | Entscheid E21: Wann wird ein Review nach einer Rechtsänderung fällig? | beschlossen 24.11.2026 |
-| [#120](https://github.com/MarkusKeller8200/EduKSX-Prototyp/issues/120) | Entscheid E22: Wer erhält den Prüfauftrag bei einer neuen Fassung? | zu entscheiden |
+| [#120](https://github.com/MarkusKeller8200/EduKSX-Prototyp/issues/120) | Entscheid E22: Wer erhält den Prüfauftrag bei einer neuen Fassung? | beschlossen 10.12.2026 |
 | [#121](https://github.com/MarkusKeller8200/EduKSX-Prototyp/issues/121) | Entscheid E23: Merkblätter und Arbeitshilfen von Behörden in EduKSX-Codex aufnehmen? | beschlossen 24.11.2026 |
-| [#122](https://github.com/MarkusKeller8200/EduKSX-Prototyp/issues/122) | Entscheid E24: Gemeindeeigene Erlasse über die kommunale Sammlung in Codex verweisen? | zu entscheiden |
+| [#122](https://github.com/MarkusKeller8200/EduKSX-Prototyp/issues/122) | Entscheid E24: Gemeindeeigene Erlasse über die kommunale Sammlung in Codex verweisen? | beschlossen 10.12.2026 |
 
 ## 7. Verlauf
 
+- 2026-12-10: E19 (getrennt mit Verknüpfung), E20 (Codex führt), E22 (Prozessverantwortliche) und E24 (über Codex) wie empfohlen beschlossen; damit alle Entscheide E19–E24 beschlossen.
 - 2026-11-24: E21 (nur bei geändertem Paragrafen) und E23 (Merkblätter in Codex) beschlossen; Issues #107–#122 nachgetragen.
 - 2026-11-24: Rechtsgrundlagen als Teil von EduKSX-Codex gekennzeichnet, Abgleich und Schnittstelle (0.17.0, Abschnitt 5b; E20–E24).
 - 2026-11-24: Stufe 3 umgesetzt (0.15.0 Prozesslenkung, Reviews, Prozesslandkarte; 0.16.0 Rechtsgrundlagen, Versionsvergleich, Vorlagenbibliothek) – während Abwesenheit der Projektleitung, zur Abnahme.
