@@ -104,6 +104,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- **EduKSX-Flow 0.17.2 – CodeQL-Funde behoben (10.12.2026, #102–#105):** alle Werte in den HTML-Vorlagen von
+  Schritt-Dialog, Jahreskalender und Einstellungen maskiert; Einstellungen übernehmen nur bekannte Kataloge aus der
+  Adresse; Prüfliste maskiert Backslashes in Tabellenzellen. Anzeige unverändert.
 - **GUI-EX 0.4.1 – Clay weniger rund (24.11.2026, #92):** Karten 16 px statt 28 px, Bedienelemente 10 px; Rundung über
   `--clay-rund`/`--clay-rund-klein` einstellbar; G-Dossierkarten erhalten den Clay-Stil.
 - **CodeQL-Funde behoben (23.11.2026, #1–#5, #13, #20, #27–#29):** Werte aus Zustand und Eingaben werden in allen
