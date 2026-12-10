@@ -89,12 +89,12 @@ links = []                        # bis 4 eigene Links, z. B. TWINT-/PayPal-Spen
 [social_preview]
 # Bild für Link-Vorschauen (1280×640): python3 .github/blueprint/social_preview.py, danach von Hand hochladen
 titel = ""                        # leer = projekt.name
-untertitel = ""                   # leer = repository.beschreibung
-farbe = "#0b3d63"                 # Hintergrund
-akzent = "#f2b705"
+untertitel = "Klickprototypen der EduKSX-Plattform zum Ausprobieren – je Prototyp ein eigenes Unterprojekt"
+farbe = "#151b24"                 # Hintergrund (CI EduKSX, M5)
+akzent = "#ff8a00"
 # Farben: «marke» setzt eine Voreinstellung, z. B. "eduksx" (CI MarKusSXCH: Fläche #151b24, Akzent Orange #ff8a00);
 # leer = neutral (Navy/Gelb). farbe/akzent überschreiben die Voreinstellung, ausser sie stehen auf der neutralen Vorgabe.
-marke = ""
+marke = "eduksx"
 
 [issues]
 # Auswahl «Bereich» in den Vorlagen
