@@ -111,6 +111,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   Aufruf per Name aus der Adresse; Sign-Filter `sauber()` ohne HTML-Parser (erlaubte Tags fest, Text immer escaped);
   Codex-Generator entfernt `<script>` unabhängig von Gross-/Kleinschreibung. Lokale CodeQL-Analyse ohne Funde, Anzeige
   unverändert – EduKSX-Flow 0.6.2, EduKSX-Staffing 0.2.2, EduKSX-Sign 0.2.2, EduKSX-Time 0.4.2, EduKSX-Codex 0.41.2.
+- **Blueprint 0.10.0 übernommen (10.12.2026, #137):** neuer Workflow `issue-status.yml` (Status-Label beim Schliessen
+  entfernen, bei offener Testliste wieder öffnen); Release-Regel: finale Version nur mit leerem Release-Meilenstein
+  (`versionierung.meilenstein_pflicht`); neue Einstellungen `aktualisieren.kanal` und `paket_releases.pakete`,
+  `[datenschutz]` aus dem Steckbrief ergänzt. `docs/GITHUB-ABLAUF.md`, `docs/UNTERSTUETZEN.md` und
+  `docs/KONZEPT-VORLAGE.md` auf die aktuelle Vorlage.
 - **Blueprint 0.8.1 nachgeführt (08.12.2026, #135):** Laufzeitdateien und Workflows von Blueprint 0.6.1 auf 0.8.1
   (f29e22a): «Konformität prüfen» läuft auch nach Update-PRs und meldet an den Blueprint (`[konformitaet] melden`),
   CodeQL erweitert legt verworfene Funde nicht neu an, bestehende Rulesets werden ergänzt; neue Einstellung

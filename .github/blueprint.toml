@@ -163,6 +163,10 @@ vorabversionen_aufraeumen = false
 # Release. Sie brauchen «workflow_dispatch» mit der Eingabe «tag» (z. B. v0.2.0). Nötig, weil ein Release, das
 # «release» mit dem GITHUB_TOKEN anlegt, «on: release: published» nicht auslöst (#46).
 nach_release = []
+# Release-Regel (#120): eine finale Version erst, wenn ihr Release-Meilenstein «X.Y.Z – …» existiert, keine offenen
+# Issues mehr hat und keines auf «_3 Beta-Test» steht; danach schliesst release.yml den Meilenstein und legt den
+# nächsten an. Vorabversionen brauchen nur den Meilenstein, DEV-Versionen (X.Y.Z-dev.N) bekommen nie ein Release.
+meilenstein_pflicht = true
 
 [release_dateien]
 # Dateien am Release, vor allem Installer von Desktop-Anwendungen. Ein Workflow aus versionierung.release_nach lädt
@@ -404,8 +408,8 @@ platzhalter = false
 # docs/DATENSCHUTZ.md mit offenen Punkten (Datenfluss, Aufbewahrung, Zugriffe, Drittanbieter/KI, Backups); bei
 # «besonders schützenswert» oder öffentlichen Organen zusätzlich ein Issue «DSFA bzw. Vorabkontrolle klären».
 # Der Blueprint sagt nichts über Datenschutzkonformität aus – das ist Aufgabe des Projekts.
-daten = ""                        # "keine Personendaten", "Personendaten" oder "besonders schützenswert"; leer = nicht erhoben
-schutzbedarf = ""                 # "öffentlich", "intern", "vertraulich", "geheim"
+daten = "keine Personendaten"     # "keine Personendaten", "Personendaten" oder "besonders schützenswert"; leer = nicht erhoben
+schutzbedarf = "öffentlich"       # "öffentlich", "intern", "vertraulich", "geheim"
 recht = []                        # anwendbares Recht, z. B. ["IDG (Kanton Zürich)"] oder ["DSG"]
 oeffentliches_organ = false       # Anwendung für ein öffentliches Organ (Schule, Gemeinde, Kanton, Bund)
 
@@ -422,3 +426,15 @@ blueprint = ""                    # Quelle des Blueprints (owner/name), leer = M
 # vorschlagen (Release-Notes, Konflikte bei im Projekt angepassten Dateien). Token: BLUEPRINT_ADMIN_TOKEN zusätzlich mit
 # «Contents», «Pull requests» und «Workflows» (Read and write), sonst ohne Workflow-Dateien.
 workflow = true
+# Kanal (#120): «stabil» = nur finale Blueprint-Versionen; «beta» = auch Vorabversionen X.Y.Z-beta.N (nur für ein
+# Testprojekt, Beta gehört auf TEST, nie in alle Projekte).
+kanal = "stabil"
+
+[paket_releases]
+# Pakete, die das Projekt als Datei aus einem GitHub-Release bezieht (Adresse …/releases/download/vX.Y.Z/…tgz in
+# package.json). Dependabot erkennt sie nicht; der Workflow «Pakete aus Releases» prüft täglich das neueste Release und
+# schlägt eine neuere Version als PR vor (CHANGELOG-Einträge, «**Übernahme nötig**» oben). Leer = Workflow nicht
+# einrichten. «kennung»: Präfix der Baustein-Kennungen im CHANGELOG des Pakets (z. B. "EDX-UI"); Einträge, deren
+# Kennung im eigenen Code vorkommt, werden im PR hervorgehoben.
+# Beispiel: pakete = [{ name = "@eduksx/ui", repo = "MarkusKeller8200/EduKSX-UI", kennung = "EDX-UI" }]
+pakete = []

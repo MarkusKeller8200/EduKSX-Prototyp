@@ -36,6 +36,12 @@ Schliessen erst nach «getestet ok» bzw. abgehakter Testliste.
 Neueste oben. Je Sitzung: Datum und Zeit, Thema, umgesetzte Issues, Entscheide (mit Datum), Offenes. Ältere Sitzungen
 gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 
+### Sitzung 2026-12-10 – Blueprint 0.10.0, #137
+
+Blueprint von 0.8.1 auf 0.10.0 nachgeführt. Entscheide 10.12.2026: Release-Regel gilt (`meilenstein_pflicht = true`);
+GITHUB-ABLAUF, UNTERSTUETZEN und KONZEPT-VORLAGE auf die neue Vorlage; Datenschutz-Werte aus dem Steckbrief. Offen:
+Testliste in #137; vier CodeQL-Issues (#102–#105) im Meilenstein «0.1.0 – Grundgerüst» halten das Release 0.1.0 auf.
+
 ### Sitzung 2026-11-24 (02:10–04:30) – EduKSX-Flow 0.7.0 bis 0.17.0 (Engine Stufen 1–3, Einstellungen)
 
 **Stand:** Prototyp `prototypen/ablaufplanung` 0.17.0 auf `main` und GitHub Pages. Konzept `docs/KONZEPT-FLOW.md`
