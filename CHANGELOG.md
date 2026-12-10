@@ -6,10 +6,16 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Geändert
+
+- **EduKSX-Flow 0.17.3 (10.12.2026, #119, #121):** Entscheide E21 (Review nur bei geändertem Paragrafen) und E23
+  (Merkblätter von Behörden in EduKSX-Codex) beschlossen und auf der Seite «Rechtsgrundlagen» vermerkt; Issues
+  #107–#122 nachgetragen.
+
+## [0.1.0] – 2026-12-10
+
 ### Hinzugefügt
 
-- **EduKSX-Flow 0.17.1 (24.11.2026):** Entscheide E21 (Review nur bei geändertem Paragrafen) und E23 (Merkblätter von
-  Behörden in EduKSX-Codex) beschlossen und auf der Seite «Rechtsgrundlagen» vermerkt; Issues #107–#122 nachgetragen.
 - **EduKSX-Flow 0.17.0 – Rechtsgrundlagen aus EduKSX-Codex (24.11.2026):** Seite «Rechtsgrundlagen» als Teil von
   EduKSX-Codex gekennzeichnet (Quellen nicht neu recherchiert, sondern aus den Vorlagen); je Quelle Erlass, aktuelle
   Fassung und Rechtsgrundlagen-Nr. aus einem Auszug des Codex-Prototyps (`tools/flow_codex_auszug.py`); «Abgleich mit
@@ -106,6 +112,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- **EduKSX-Flow 0.17.2 – CodeQL-Funde behoben (10.12.2026, #102–#105):** alle Werte in den HTML-Vorlagen von
+  Schritt-Dialog, Jahreskalender und Einstellungen maskiert; Einstellungen übernehmen nur bekannte Kataloge aus der
+  Adresse; Prüfliste maskiert Backslashes in Tabellenzellen. Anzeige unverändert.
 - **GUI-EX 0.4.1 – Clay weniger rund (24.11.2026, #92):** Karten 16 px statt 28 px, Bedienelemente 10 px; Rundung über
   `--clay-rund`/`--clay-rund-klein` einstellbar; G-Dossierkarten erhalten den Clay-Stil.
 - **CodeQL-Funde behoben (23.11.2026, #1–#5, #13, #20, #27–#29):** Werte aus Zustand und Eingaben werden in allen
@@ -113,6 +122,16 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   Aufruf per Name aus der Adresse; Sign-Filter `sauber()` ohne HTML-Parser (erlaubte Tags fest, Text immer escaped);
   Codex-Generator entfernt `<script>` unabhängig von Gross-/Kleinschreibung. Lokale CodeQL-Analyse ohne Funde, Anzeige
   unverändert – EduKSX-Flow 0.6.2, EduKSX-Staffing 0.2.2, EduKSX-Sign 0.2.2, EduKSX-Time 0.4.2, EduKSX-Codex 0.41.2.
+- **Blueprint 0.10.0 übernommen (10.12.2026, #137):** neuer Workflow `issue-status.yml` (Status-Label beim Schliessen
+  entfernen, bei offener Testliste wieder öffnen); Release-Regel: finale Version nur mit leerem Release-Meilenstein
+  (`versionierung.meilenstein_pflicht`); neue Einstellungen `aktualisieren.kanal` und `paket_releases.pakete`,
+  `[datenschutz]` aus dem Steckbrief ergänzt. `docs/GITHUB-ABLAUF.md`, `docs/UNTERSTUETZEN.md` und
+  `docs/KONZEPT-VORLAGE.md` auf die aktuelle Vorlage.
+- **Blueprint 0.8.1 nachgeführt (08.12.2026, #135):** Laufzeitdateien und Workflows von Blueprint 0.6.1 auf 0.8.1
+  (f29e22a): «Konformität prüfen» läuft auch nach Update-PRs und meldet an den Blueprint (`[konformitaet] melden`),
+  CodeQL erweitert legt verworfene Funde nicht neu an, bestehende Rulesets werden ergänzt; neue Einstellung
+  `[ci] umgebung`. Alter Repo-Name in Issue-Vorlage, CONTRIBUTING und SECURITY korrigiert, `docs/GITHUB-ABLAUF.md`
+  auf die aktuelle Vorlage.
 - **Einstellungen per Action (23.11.2026):** Blueprint 62cb40d mit Workflow «Einstellungen anwenden»
   (`einstellungen.yml`): Repository-Einstellungen aus `.github/blueprint.toml` werden nach dem Merge auf main gesetzt;
   braucht das Secret `BLUEPRINT_ADMIN_TOKEN`. Blueprint-Skripte lesen `gh`-Ausgaben immer als UTF-8.

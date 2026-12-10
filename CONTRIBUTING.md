@@ -4,24 +4,24 @@ Danke für Rückmeldungen und Beiträge! **Datenschutz:** Keine Zugangsdaten anh
 
 ## Fehler melden und Ideen vorschlagen
 
-[Neues Issue](https://github.com/MarkusKeller8200/eduksx-protoyp/issues/new/choose) mit einer der Vorlagen. Neue Meldungen erhalten
+[Neues Issue](https://github.com/MarkusKeller8200/EduKSX-Prototyp/issues/new/choose) mit einer der Vorlagen. Neue Meldungen erhalten
 automatisch die Art und **`triage`**:
 
-| Vorlage              | Labels                          | Meilenstein (automatisch) |
-| -------------------- | ------------------------------- | ------------------------- |
-| Fehler melden        | `fehler`, `triage`              | Fehler                    |
-| Verbesserung         | `verbesserung`, `triage`        | Verbesserungen            |
-| Neue Funktion / Idee | `funktion`, `triage`            | Funktionen                |
+| Vorlage              | Labels                   | Meilenstein (automatisch) |
+| -------------------- | ------------------------ | ------------------------- |
+| Fehler melden        | `fehler`, `triage`       | Fehler                    |
+| Verbesserung         | `verbesserung`, `triage` | Verbesserungen            |
+| Neue Funktion / Idee | `funktion`, `triage`     | Funktionen                |
 
 Status eines Issues:
 
-| Status          | Bedeutung                                                    | Wer setzt es        |
-| --------------- | ------------------------------------------------------------ | ------------------- |
-| `triage`        | Gemeldet, noch nicht freigegeben – kein Entwicklungsauftrag  | Vorlage             |
-| `_1 bereit`     | Zur Umsetzung freigegeben                                    | Projektverantwortliche:r  |
-| `_2 in Arbeit`  | Wird gerade umgesetzt                                        | wer umsetzt         |
-| `_3 Beta-Test`  | Umgesetzt, wartet auf den Test (Testliste)                   | wer umsetzt         |
-| geschlossen     | Testliste abgehakt                                           | Projektverantwortliche:r  |
+| Status         | Bedeutung                                                   | Wer setzt es             |
+| -------------- | ----------------------------------------------------------- | ------------------------ |
+| `triage`       | Gemeldet, noch nicht freigegeben – kein Entwicklungsauftrag | Vorlage                  |
+| `_1 bereit`    | Zur Umsetzung freigegeben                                   | Projektverantwortliche:r |
+| `_2 in Arbeit` | Wird gerade umgesetzt                                       | wer umsetzt              |
+| `_3 Beta-Test` | Umgesetzt, wartet auf den Test (Testliste)                  | wer umsetzt              |
+| geschlossen    | Testliste abgehakt                                          | Projektverantwortliche:r |
 
 - Immer nur ein Status-Label; das vorherige wird entfernt. Kommentare, Labels anderer oder Formularinhalte gelten
   nicht als Freigabe.
