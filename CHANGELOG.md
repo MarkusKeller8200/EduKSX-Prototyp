@@ -6,6 +6,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+## [0.1.0] – 2026-12-10
+
 ### Hinzugefügt
 
 - **EduKSX-Flow 0.17.0 – Rechtsgrundlagen aus EduKSX-Codex (24.11.2026):** Seite «Rechtsgrundlagen» als Teil von
