@@ -82,8 +82,10 @@ def uebersicht() -> str:
         except json.JSONDecodeError:
             continue
         eintraege += 1
+        # Zielname EduKSX-<Begriff> mit deutschem Untertitel (UI-Konzept M1, #72)
+        titel = f"{d['produkt']} – {d.get('name', pfad.name)}" if d.get("produkt") else d.get("name", pfad.name)
         zeilen.append(
-            f"| [{d.get('name', pfad.name)}](prototypen/{pfad.name}/) | {d.get('beschreibung', '')} | "
+            f"| [{titel}](prototypen/{pfad.name}/) | {d.get('beschreibung', '')} | "
             f"{d.get('version', '')} | {d.get('status', '')} | {d.get('technik', '')} | {d.get('modul') or '–'} |"
         )
     if not eintraege:

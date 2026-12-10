@@ -8,6 +8,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- **Namen nach UI-Konzept M1 und Vorschaubild M5 (10.12.2026, #72):** Prototypen heissen `EduKSX-<Begriff>` mit
+  deutschem Untertitel wie im Modulregister (Flow «Abläufe und Termine», Codex «Systematische Rechtssammlungen», Sign
+  «Unterschriften», Time «Zeiterfassung», Experience «Bedienoberflächen»); Vorschaubild in Dunkelblau/Orange.
+  EduKSX-Flow 0.17.5, Codex 0.41.4, Sign 0.2.4, Time 0.4.4, Experience 0.6.1.
 - **Fremdkomponenten aktualisiert (10.12.2026, #125):** Scalar 1.87.0 (MIT) und Swagger UI 5.36.0 (Apache-2.0) in den
   Entwicklerbereichen; EduKSX-Flow 0.17.4, Staffing 0.2.3, AI 0.1.2, Codex 0.41.3, Sign 0.2.3 und Time 0.4.3.
 - **EduKSX-Flow 0.17.3 (10.12.2026, #119, #121):** Entscheide E21 (Review nur bei geändertem Paragrafen) und E23

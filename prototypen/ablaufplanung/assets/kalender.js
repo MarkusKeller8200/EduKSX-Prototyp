@@ -1,5 +1,5 @@
 /*
- * EduKSX-Flow – Jahreskalender (Teil des Klickprototyps «Ablaufplanung / Termine und ToDo»).
+ * EduKSX-Flow – Jahreskalender (Teil des Klickprototyps EduKSX-Flow «Abläufe und Termine»).
  * Ereignisse mit Zeitregel, Zuständigkeit und Teilaufgaben. Zeitregeln:
  *  - einmal pro Jahr: Quartal (ganzes Quartal), Kalenderwoche, Datum, Zeitraum
  *  - Schuljahr: Schuljahreswechsel, Schuljahresbeginn, Semesterwechsel, Semesterende, Schuljahresende – je mit

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+<rect width="1280" height="640" fill="#151b24"/>
+<rect x="80" y="120" width="16" height="120" fill="#ff8a00"/>
+<text x="124" y="190" font-family="Helvetica, Arial, sans-serif" font-size="72" font-weight="700" fill="#f2f5f8">EduKSX-Prototyp</text>
+<text x="124" y="298" font-family="Helvetica, Arial, sans-serif" font-size="36" fill="#c9d2dc">Klickprototypen der EduKSX-Plattform zum</text>
+<text x="124" y="346" font-family="Helvetica, Arial, sans-serif" font-size="36" fill="#c9d2dc">Ausprobieren – je Prototyp ein eigenes</text>
+<text x="124" y="394" font-family="Helvetica, Arial, sans-serif" font-size="36" fill="#c9d2dc">Unterprojekt</text>
+<text x="124" y="570" font-family="Menlo, Consolas, monospace" font-size="28" fill="#ff8a00">github.com/MarkusKeller8200/EduKSX-Prototyp</text>
+</svg>

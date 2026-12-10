@@ -7,7 +7,7 @@
   "use strict";
 
   const SPEICHER = "eduksx-flow-prototyp-v6";
-  const VERSION = "0.17.4";
+  const VERSION = "0.17.5";
   const EINSTIEG = "https://markuskeller8200.github.io/EduKSX-Prototyp/"; // übergeordnete Einstiegsseite aller Prototypen
   const D = window.FLOW_DATEN;
   const ROLLEN = D.ROLLEN;
@@ -915,7 +915,7 @@
     return `
       <header class="kopf">
         <a class="marke" href="#/uebersicht">${ICON_FLOW}${wordmark("Flow")}</a>
-        <span class="muted small">Ablaufplanung / Termine und ToDo</span>
+        <span class="muted small">Abläufe und Termine</span>
         <a class="btn zurueck" href="${EINSTIEG}" title="Zurück zur Einstiegsseite aller EduKSX-Prototypen" aria-label="Zurück zur Einstiegsseite aller EduKSX-Prototypen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
         <div class="werkzeuge">
           <span class="simtag" title="Simulierter Tag – damit Fristen und automatische Schritte ausprobiert werden können">📅 ${esc(datum(S.heute))}</span>
