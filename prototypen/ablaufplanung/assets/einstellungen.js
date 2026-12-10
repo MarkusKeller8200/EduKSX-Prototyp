@@ -277,8 +277,8 @@
     }
 
     function extraFeld(b, e, i, x, dis) {
-      const id = `es-${b}-${i}-${x.k}`, d = `data-aktion="es-feld" data-k="${esc(x.k)}" data-bereich="${esc(b)}" data-i="${i}" id="${id}" ${dis}`;
-      const lab = `<label class="sr-only" for="${id}">${esc(x.label)}</label>`;
+      const id = `es-${b}-${i}-${x.k}`, d = `data-aktion="es-feld" data-k="${esc(x.k)}" data-bereich="${esc(b)}" data-i="${i}" id="${esc(id)}" ${dis}`;
+      const lab = `<label class="sr-only" for="${esc(id)}">${esc(x.label)}</label>`;
       const w = e[x.k] == null ? "" : e[x.k];
       if (x.typ === "zahl") return `${lab}<input type="number" step="any" ${d} value="${esc(w)}" style="width:5rem">`;
       if (x.typ === "dezimal") return `${lab}<input type="text" inputmode="decimal" ${d} value="${esc(String(w).replace(".", ","))}" style="width:5rem;text-align:right" title="Dezimalzahl, z. B. 0,333">`;
@@ -316,9 +316,9 @@
       const n = verwendung(b, e);
       const unter = b === "aufgabenbereiche" && e.kuerzel !== e.haupt;
       return `<tr class="${e.aktiv ? "" : "blass"}">
-        <td style="width:7rem"><label class="sr-only" for="es-${b}-${i}-k">${esc(KATALOGE[b].spalten[0])}</label><input id="es-${b}-${i}-k" type="text" value="${esc(e.kuerzel)}" data-aktion="es-feld" data-k="kuerzel" ${d} ${dis} style="width:100%;${unter ? "padding-left:1.2rem" : "font-weight:600"}"></td>
-        <td><div class="es-name"><label class="sr-only" for="es-${b}-${i}-n">${esc(KATALOGE[b].spalten[1])}</label><input id="es-${b}-${i}-n" type="text" value="${esc(e.name)}" data-aktion="es-feld" data-k="name" ${d} ${dis} title="${esc(e.tooltip || "")}">${e.neu ? `<span class="badge violett" title="Vorschlag zur Erweiterung">neu</span>` : ""}${e.bezug ? `<span class="small muted es-bezug" style="width:${bezugBreite(b)}ch" title="Verknüpfung mit den Zeitregeln des Kalenders">⇢ ${esc(e.bezug)}</span>` : ""}</div></td>
-        <td><label class="sr-only" for="es-${b}-${i}-b">Beschreibung</label><input id="es-${b}-${i}-b" type="text" value="${esc(e.beschreibung)}" data-aktion="es-feld" data-k="beschreibung" ${d} ${dis} style="width:100%"></td>
+        <td style="width:7rem"><label class="sr-only" for="es-${esc(b)}-${i}-k">${esc(KATALOGE[b].spalten[0])}</label><input id="es-${esc(b)}-${i}-k" type="text" value="${esc(e.kuerzel)}" data-aktion="es-feld" data-k="kuerzel" ${d} ${dis} style="width:100%;${unter ? "padding-left:1.2rem" : "font-weight:600"}"></td>
+        <td><div class="es-name"><label class="sr-only" for="es-${esc(b)}-${i}-n">${esc(KATALOGE[b].spalten[1])}</label><input id="es-${esc(b)}-${i}-n" type="text" value="${esc(e.name)}" data-aktion="es-feld" data-k="name" ${d} ${dis} title="${esc(e.tooltip || "")}">${e.neu ? `<span class="badge violett" title="Vorschlag zur Erweiterung">neu</span>` : ""}${e.bezug ? `<span class="small muted es-bezug" style="width:${bezugBreite(b)}ch" title="Verknüpfung mit den Zeitregeln des Kalenders">⇢ ${esc(e.bezug)}</span>` : ""}</div></td>
+        <td><label class="sr-only" for="es-${esc(b)}-${i}-b">Beschreibung</label><input id="es-${esc(b)}-${i}-b" type="text" value="${esc(e.beschreibung)}" data-aktion="es-feld" data-k="beschreibung" ${d} ${dis} style="width:100%"></td>
         ${(KATALOGE[b].extra || []).map((x) => `<td>${extraFeld(b, e, i, x, dis)}</td>`).join("")}
         <td style="text-align:center"><label class="chip"><input type="checkbox" data-aktion="es-aktiv" ${d} ${e.aktiv ? "checked" : ""} ${dis}> <span class="small">${e.aktiv ? "aktiv" : "inaktiv"}</span></label></td>
         <td class="small muted" style="text-align:right">${n ? `${n}×` : "–"}</td>
@@ -326,7 +326,7 @@
     }
 
     function seite(b) {
-      b = KATALOGE[b] ? b : "kompetenzen";
+      b = Object.keys(KATALOGE).find((k) => k === b) || "kompetenzen"; // nur bekannte Kataloge, nie der Text aus der Adresse
       const kat = KATALOGE[b];
       const alle = liste(b);
       const kopf = `<thead><tr><th>${esc(kat.spalten[0])}</th><th>${esc(kat.spalten[1])}</th><th>Beschreibung</th>${(kat.extra || []).map((x) => `<th ${x.titel ? `title="${esc(x.titel)}"` : ""}>${esc(x.label)}</th>`).join("")}<th>Aktiv</th><th title="Verwendung in Vorlagen, im Funktionendiagramm bzw. im Jahreskalender">verwendet</th><th></th></tr></thead>`;

@@ -7,7 +7,7 @@
   "use strict";
 
   const SPEICHER = "eduksx-flow-prototyp-v6";
-  const VERSION = "0.17.0";
+  const VERSION = "0.17.2";
   const EINSTIEG = "https://markuskeller8200.github.io/EduKSX-Prototyp/"; // übergeordnete Einstiegsseite aller Prototypen
   const D = window.FLOW_DATEN;
   const ROLLEN = D.ROLLEN;
@@ -800,7 +800,7 @@
   const kompetenzTooltip = (w) => String(w || "").split("/").map((x) => { const k = x.replace(/[()\s0-9]/g, ""); return k ? (ES.tooltip("kompetenzen", k) || k) + (/[0-9]/.test(x) ? ` (Instanz ${x.replace(/\D/g, "")})` : "") : ""; }).filter(Boolean).join(" · ");
   function aufrufText(s) {
     const t = typVon(s);
-    if (t === "unterprozess") { const u = s.unter && vorlageVon(s.unter.vorlage); return `${typHtml(s)}<div class="small">${u ? `<a href="#/vorlage/${u.id}">${esc(u.titel)}</a>` : `<span class="badge fehler">✕ Vorlage fehlt</span>`}</div>`; }
+    if (t === "unterprozess") { const u = s.unter && vorlageVon(s.unter.vorlage); return `${typHtml(s)}<div class="small">${u ? `<a href="#/vorlage/${esc(u.id)}">${esc(u.titel)}</a>` : `<span class="badge fehler">✕ Vorlage fehlt</span>`}</div>`; }
     if (t === "entscheidung") return `${typHtml(s)}<div class="small muted">${esc((s.optionen || []).join(" / "))}</div>`;
     if (t === "benachrichtigung") return `${typHtml(s)}<div class="small muted">an ${esc([s.rolle, ...(s.informiert || [])].join(", "))}</div>`;
     if (t !== "aufruf") return typHtml(s);
@@ -910,7 +910,7 @@
       const zahl = n[0] === "aufgaben" && aufgaben ? ` <span class="zaehler" aria-label="${aufgaben} offen">${aufgaben}</span>` : "";
       return `<li><a href="#/${n[0]}" ${aktiv ? 'aria-current="page"' : ""}>${ICONS[n[0]]}<span>${esc(n[1])}</span>${zahl}</a></li>`;
     }).join("") + `<li class="gruppe" aria-hidden="true">Entwicklung</li><li><a href="entwickler/" title="Datenmodell und API – Entwurf für die Umsetzung">${ico('<path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 4-4 16"/>')}<span>Entwickler</span></a></li>`;
-    const rollen = Object.entries(ROLLEN).filter(([k]) => ROLLEN_PROTOTYP.includes(k) && !["LP", "GV", "VSA", "MA", "ELT"].includes(k)).map(([k, v]) => `<option value="${k}" ${k === S.rolle ? "selected" : ""}>${esc(v)}</option>`).join("");
+    const rollen = Object.entries(ROLLEN).filter(([k]) => ROLLEN_PROTOTYP.includes(k) && !["LP", "GV", "VSA", "MA", "ELT"].includes(k)).map(([k, v]) => `<option value="${esc(k)}" ${k === S.rolle ? "selected" : ""}>${esc(v)}</option>`).join("");
     const dunkel = document.documentElement.classList.contains("dark");
     return `
       <header class="kopf">
@@ -1060,7 +1060,7 @@
 
   function kalListe(liste) {
     if (!liste.length) return `<p class="muted small">Keine anstehenden Ereignisse.</p>`;
-    return `<ul class="infoliste">${liste.map((o) => `<li><button class="link" data-aktion="kal-oeffnen" data-id="${esc(o.ev.id)}" data-von="${esc(o.von)}">${esc(o.ev.titel)}</button> <span class="small muted">${KAL.wann(o)}</span> ${KAL.statusBadge(o)} ${o.ev.flow ? `<span class="badge violett" title="Mit Ablaufvorlage verknüpft">⇢ ${esc((vorlageVon(o.ev.flow) || { titel: "Ablauf" }).titel)}</span>` : ""}</li>`).join("")}</ul>`;
+    return `<ul class="infoliste">${liste.map((o) => `<li><button class="link" data-aktion="kal-oeffnen" data-id="${esc(o.ev.id)}" data-von="${esc(o.von)}">${esc(o.ev.titel)}</button> <span class="small muted">${esc(KAL.wann(o))}</span> ${KAL.statusBadge(o)} ${o.ev.flow ? `<span class="badge violett" title="Mit Ablaufvorlage verknüpft">⇢ ${esc((vorlageVon(o.ev.flow) || { titel: "Ablauf" }).titel)}</span>` : ""}</li>`).join("")}</ul>`;
   }
 
   function seiteLaeufe() {
@@ -1236,8 +1236,8 @@
     const evs = S.ereignisse.filter((e) => !e.flow || e.flow === v.id).slice().sort((a, b) => a.titel.localeCompare(b.titel));
     const neu = darf ? `<div class="karte" style="margin-top:1rem"><h3>Auslöser hinzufügen</h3><div class="formzeile">
         <label class="feld">Art<select id="ausl-art" data-aktion="ausl-art"><option value="ereignis" ${AUSL_ART === "ereignis" ? "selected" : ""}>Modul-Ereignis (Datensatz, Status)</option><option value="kalender" ${AUSL_ART === "kalender" ? "selected" : ""}>Jahreskalender (automatisch)</option><option value="abschluss" ${AUSL_ART === "abschluss" ? "selected" : ""}>Abschluss eines Ablaufs</option></select></label>
-        <label class="feld">Quelle<select id="ausl-quelle">${AUSL_ART === "ereignis" ? D.MODULEREIGNISSE.map((e) => `<option value="${e.id}">${esc(e.titel)} (${esc(e.art)})</option>`).join("")
-          : AUSL_ART === "kalender" ? evs.map((e) => `<option value="${e.id}">${esc(e.titel)}</option>`).join("")
+        <label class="feld">Quelle<select id="ausl-quelle">${AUSL_ART === "ereignis" ? D.MODULEREIGNISSE.map((e) => `<option value="${esc(e.id)}">${esc(e.titel)} (${esc(e.art)})</option>`).join("")
+          : AUSL_ART === "kalender" ? evs.map((e) => `<option value="${esc(e.id)}">${esc(e.titel)}</option>`).join("")
           : S.vorlagen.filter((x) => x.id !== v.id).map((x) => `<option value="${esc(x.id)}">${esc(x.titel)}</option>`).join("")}</select></label>
         ${AUSL_ART === "abschluss" ? `<label class="feld">Stichtag + Tage<input type="number" id="ausl-versatz" value="0"></label>` : ""}
         <button class="btn" data-aktion="ausl-neu" style="align-self:end">＋ Hinzufügen</button></div>
@@ -1277,7 +1277,7 @@
     const band = (k) => {
       const vs = S.vorlagen.filter((v) => ((v.meta || {}).kategorie || "support") === k);
       const gruppen = [...new Set(vs.map((v) => v.gruppe || "Weitere"))];
-      return `<section class="lk-band lk-${k}"><h2>${esc(KATEGORIE[k])} <span class="small muted">${vs.length}</span></h2><div class="lk-gruppen">${gruppen.map((g) => `<div class="lk-gruppe"><h3>${esc(g)}</h3>${vs.filter((v) => (v.gruppe || "Weitere") === g).map((v) => {
+      return `<section class="lk-band lk-${esc(k)}"><h2>${esc(KATEGORIE[k])} <span class="small muted">${vs.length}</span></h2><div class="lk-gruppen">${gruppen.map((g) => `<div class="lk-gruppe"><h3>${esc(g)}</h3>${vs.filter((v) => (v.gruppe || "Weitere") === g).map((v) => {
         const laufend = S.laeufe.filter((l) => l.vorlage === v.id && !l.abgeschlossen && !l.abgebrochen).length;
         return `<a class="lk-prozess" href="#/vorlage/${esc(v.id)}/prozess"><span class="small muted">${esc((v.meta || {}).nummer || v.id)}</span><strong>${esc(v.titel)}</strong><span>${v.status === "freigegeben" ? `<span class="badge erfolg">✓ v${esc(v.version)}</span>` : `<span class="badge warnung">✎ Entwurf v${esc(v.version)}</span>`} ${reviewBadge(v)}${laufend ? ` <span class="badge info">${laufend} laufend</span>` : ""}${(v.meta || {}).schutzbedarf === "hoch" ? ` <span class="badge neutral" title="Schutzbedarf hoch">🔒</span>` : ""}</span></a>`;
       }).join("")}</div>`).join("")}</div></section>`;
@@ -1305,7 +1305,7 @@
       const w = m[k] == null ? "" : m[k];
       const d = `data-aktion="meta" data-k="${esc(k)}" id="meta-${esc(k)}" ${darf ? "" : "disabled"}`;
       if (werte) return `<label class="feld" for="meta-${esc(k)}">${esc(label)}<select ${d}>${werte.map(([x, t]) => `<option value="${esc(x)}" ${String(x) === String(w) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
-      return `<label class="feld" for="meta-${esc(k)}">${esc(label)}<input type="${typ}" ${d} value="${esc(w)}" ${typ === "text" ? 'style="min-width:16rem"' : ""}></label>`;
+      return `<label class="feld" for="meta-${esc(k)}">${esc(label)}<input type="${esc(typ)}" ${d} value="${esc(w)}" ${typ === "text" ? 'style="min-width:16rem"' : ""}></label>`;
     };
     const rv = (v.reviews || []).slice().reverse();
     return `<p class="small muted">Prozessblatt (Stufe 3, Prozesslenkung): Angaben zur Vorlage als Prozess. Änderungen hier ergeben keine neue Version; Freigaben und Versionen stehen im Verlauf.</p>
@@ -1418,7 +1418,7 @@
     if (e.art === "merkblatt") return `<span class="badge info">Merkblatt</span><div class="small muted">Aufnahme in Codex offen</div>`;
     const rg = e.rechtsgrundlagen || [];
     return `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.ordnungsnummer)} · ${esc(e.fassung)}</a>
-      <div class="small muted">publiziert ${esc(datumIso(e.publiziert))} · ${e.fassungen} Fassungen (${esc(e.sammlung)})</div>
+      <div class="small muted">publiziert ${esc(datumIso(e.publiziert))} · ${esc(e.fassungen)} Fassungen (${esc(e.sammlung)})</div>
       <div class="small">${rg.length ? `Rechtsgrundlage Nr. ${rg.map((r) => esc(r.nr)).join(", ")}` : `<span class="badge warnung">nicht unter den Rechtsgrundlagen Volksschule</span>`}</div>`;
   }
   function seiteRecht() {
@@ -1632,7 +1632,7 @@
         <label class="feld">Bezeichnung<input type="text" data-e="titel" value="${esc(s.titel)}" required style="width:100%"></label>
         <label class="feld" style="margin-top:.5rem">Quelle (Gesetz, Paragraf, Merkblatt, interne Grundlage)<input type="text" data-e="quelle" value="${esc(s.quelle || "")}" placeholder="z. B. GG § 18 Abs. 2; Checkliste GV" style="width:100%"></label>
         <div class="formzeile" style="margin-top:.5rem">
-          <label class="feld">Art des Schritts<select data-e="typ">${Object.entries(TYPEN).map(([k, x]) => `<option value="${k}" ${k === t ? "selected" : ""}>${x[0]} ${esc(x[1])}</option>`).join("")}</select></label>
+          <label class="feld">Art des Schritts<select data-e="typ">${Object.entries(TYPEN).map(([k, x]) => `<option value="${esc(k)}" ${k === t ? "selected" : ""}>${x[0]} ${esc(x[1])}</option>`).join("")}</select></label>
           <span class="small muted" style="align-self:center;max-width:24rem">${esc(TYPEN[t][2])}</span>
         </div>
         <fieldset><legend>Zuständigkeit</legend>
@@ -1641,11 +1641,11 @@
             <label class="feld">Verantwortlich<select data-e="rolle">${rollenOptionen(s.rolle, (k) => (fd && fd.rollen[k] ? " – FD " + fd.rollen[k] : ""))}</select></label>
           </div>
           ${fd ? `<p class="small muted">FD ${esc(fd.nr)}: ${Object.entries(fd.rollen).map(([r, z]) => `${esc(r)} ${esc(z)}`).join(" · ")} – Vorschlag übernommen: V → verantwortlich, I → informieren.</p>` : ""}
-          <div class="small">Informieren (I): ${[...new Set([...(s.informiert || []), ...ES.aktiveFunktionen().map((e) => e.kuerzel)])].map((r) => `<label class="chip"><input type="checkbox" data-e="informiert" value="${r}" ${(s.informiert || []).includes(r) ? "checked" : ""}> ${esc(r)}</label>`).join(" ")}</div>
+          <div class="small">Informieren (I): ${[...new Set([...(s.informiert || []), ...ES.aktiveFunktionen().map((e) => e.kuerzel)])].map((r) => `<label class="chip"><input type="checkbox" data-e="informiert" value="${esc(r)}" ${(s.informiert || []).includes(r) ? "checked" : ""}> ${esc(r)}</label>`).join(" ")}</div>
         </fieldset>
         <fieldset><legend>Zeitpunkt und Reihenfolge</legend>
-          <div class="formzeile"><label class="feld">Frist in Tagen zum Stichtag (${esc(v.stichtag)})<input type="number" data-e="tage" value="${s.tage}"></label><span class="small muted" style="align-self:center">${relTage(Number(s.tage))} · negativ = vorher</span>
-            <label class="feld">Fristart<select data-e="fristart">${Object.entries(FRISTARTEN).map(([k, x]) => `<option value="${k}" ${k === (s.fristart || "intern") ? "selected" : ""}>${esc(x[1])}</option>`).join("")}</select></label></div>
+          <div class="formzeile"><label class="feld">Frist in Tagen zum Stichtag (${esc(v.stichtag)})<input type="number" data-e="tage" value="${esc(s.tage)}"></label><span class="small muted" style="align-self:center">${relTage(Number(s.tage))} · negativ = vorher</span>
+            <label class="feld">Fristart<select data-e="fristart">${Object.entries(FRISTARTEN).map(([k, x]) => `<option value="${esc(k)}" ${k === (s.fristart || "intern") ? "selected" : ""}>${esc(x[1])}</option>`).join("")}</select></label></div>
           <p class="small muted">Gesetzliche Fristen brauchen eine Quelle mit Paragraf und werden früher eskaliert (Erinnerung 7 Tage vorher, vorgesetzte Stelle am Fristtag).</p>
           <div class="small">Erst nach: ${andere.map((x) => `<label class="chip"><input type="checkbox" data-e="nach" value="${esc(x.id)}" ${(s.nach || []).includes(x.id) ? "checked" : ""}> ${esc(kuerzen(x.titel, 34))}</label>`).join(" ") || "–"}</div>
         </fieldset>
@@ -1654,7 +1654,7 @@
             <label class="feld">Modul<select data-e="modul"><option value="">– Modul wählen –</option>${D.MODULE.map((m) => `<option value="${esc(m.key)}" ${m.key === modul ? "selected" : ""}>EduKSX-${esc(m.name)}</option>`).join("")}</select></label>
             ${modul ? `<label class="feld">Vorgang<select data-e="vorgang">${D.MODULE.find((m) => m.key === modul).vorgaenge.map((x) => `<option value="${esc(x.id)}" ${vg && x.id === vg.id ? "selected" : ""}>${esc(x.titel)}</option>`).join("")}</select></label>` : ""}
           </div>
-          ${vg ? `<div class="formzeile">${vg.parameter.map((p) => `<label class="feld">${esc(p)}<input type="text" data-e="param" data-p="${p}" value="${esc((s.aktion.param || {})[p] || "")}" list="ph-liste"></label>`).join("")}</div>
+          ${vg ? `<div class="formzeile">${vg.parameter.map((p) => `<label class="feld">${esc(p)}<input type="text" data-e="param" data-p="${esc(p)}" value="${esc((s.aktion.param || {})[p] || "")}" list="ph-liste"></label>`).join("")}</div>
             <datalist id="ph-liste">${platzhalter.map((p) => `<option value="${esc(p)}">`).join("")}</datalist>
             <p class="small muted">Platzhalter: ${platzhalter.map((p) => `<code>${esc(p)}</code>`).join(" ")} · Ergebnis: ${vg.ergebnis.map((e) => `<code>{${esc(s.id)}.${esc(e)}}</code>`).join(" ")} · Antwort ${vg.art === "sofort" ? "sofort" : "mit Rückmeldung"}</p>
             <label class="small"><input type="checkbox" data-e="auto" ${s.auto ? "checked" : ""}> Automatisch aufrufen, sobald Vorgänger erledigt und Frist erreicht (sonst bestätigt die verantwortliche Rolle)</label>` : `<p class="small muted">Modul wählen, dann den Vorgang.</p>`}
@@ -1662,7 +1662,7 @@
         ${t === "entscheidung" ? `<fieldset><legend>Möglichkeiten</legend><label class="feld">Möglichkeiten, mit Komma getrennt<input type="text" data-e="optionen" value="${esc((s.optionen || []).join(", "))}" placeholder="z. B. verfügbar, nicht verfügbar" style="width:100%"></label><p class="small muted">Spätere Schritte können über die Bedingung «Ergebnis: Wahl» davon abhängen (Verzweigung).</p></fieldset>` : ""}
         ${t === "genehmigung" ? `<fieldset><legend>Mehrfachgenehmigung (optional)</legend>
           <div class="small">Genehmigen müssen zusätzlich zur verantwortlichen Rolle: ${ES.aktiveFunktionen().map((e) => e.kuerzel).filter((k) => k !== s.rolle).map((k) => `<label class="chip"><input type="checkbox" data-e="mehrfach" value="${esc(k)}" ${((s.mehrfach || {}).rollen || []).includes(k) ? "checked" : ""}> ${esc(k)}</label>`).join(" ")}</div>
-          <div class="formzeile"><label class="feld">Nötig<select data-e="quorum">${[["alle", "alle"], ["mehrheit", "Mehrheit"], ["1", "mindestens 1"], ["2", "mindestens 2"], ["3", "mindestens 3"]].map(([v, x]) => `<option value="${v}" ${String((s.mehrfach || {}).quorum || "alle") === v ? "selected" : ""}>${x}</option>`).join("")}</select></label></div></fieldset>` : ""}
+          <div class="formzeile"><label class="feld">Nötig<select data-e="quorum">${[["alle", "alle"], ["mehrheit", "Mehrheit"], ["1", "mindestens 1"], ["2", "mindestens 2"], ["3", "mindestens 3"]].map(([v, x]) => `<option value="${esc(v)}" ${String((s.mehrfach || {}).quorum || "alle") === v ? "selected" : ""}>${x}</option>`).join("")}</select></label></div></fieldset>` : ""}
         ${t === "genehmigung" ? `<p class="small muted">Ergebnis <code>{${esc(s.id)}.entscheid}</code> = genehmigt oder abgelehnt, <code>{${esc(s.id)}.begruendung}</code>. Spätere Schritte können über eine Bedingung davon abhängen.</p>` : ""}
         ${t === "unterprozess" ? `<fieldset><legend>Unterprozess</legend><div class="formzeile">
             <label class="feld">Vorlage<select data-e="unter">${S.vorlagen.filter((x) => x.id !== v.id).map((x) => `<option value="${esc(x.id)}" ${s.unter && s.unter.vorlage === x.id ? "selected" : ""}>${esc(x.titel)}${x.status === "entwurf" ? " (Entwurf)" : ""}</option>`).join("")}</select></label>
@@ -1670,7 +1670,7 @@
             <p class="small muted">Gleichnamige Kontextfelder werden übernommen. Der Schritt ist erledigt, wenn der Unterprozess abgeschlossen ist.</p></fieldset>` : ""}
         <fieldset><legend>Bedingung (optional)</legend>
           <div class="formzeile">
-            <label class="feld">Feld<select data-e="b-feld"><option value="">– immer ausführen –</option><optgroup label="Kontextfelder">${v.felder.map((f) => `<option value="${esc(f.key)}" ${f.key === b.feld ? "selected" : ""}>${esc(f.label)}</option>`).join("")}</optgroup>${verzweiger.length ? `<optgroup label="Ergebnis eines früheren Schritts (Verzweigung)">${verzweiger.map((x) => { const k = x.id + (typVon(x) === "genehmigung" ? ".entscheid" : ".wahl"); return `<option value="${k}" ${k === b.feld ? "selected" : ""}>${esc(kuerzen(x.titel, 40))}: ${typVon(x) === "genehmigung" ? "Entscheid" : "Wahl"}</option>`; }).join("")}</optgroup>` : ""}</select></label>
+            <label class="feld">Feld<select data-e="b-feld"><option value="">– immer ausführen –</option><optgroup label="Kontextfelder">${v.felder.map((f) => `<option value="${esc(f.key)}" ${f.key === b.feld ? "selected" : ""}>${esc(f.label)}</option>`).join("")}</optgroup>${verzweiger.length ? `<optgroup label="Ergebnis eines früheren Schritts (Verzweigung)">${verzweiger.map((x) => { const k = x.id + (typVon(x) === "genehmigung" ? ".entscheid" : ".wahl"); return `<option value="${esc(k)}" ${k === b.feld ? "selected" : ""}>${esc(kuerzen(x.titel, 40))}: ${typVon(x) === "genehmigung" ? "Entscheid" : "Wahl"}</option>`; }).join("")}</optgroup>` : ""}</select></label>
             <label class="feld">Vergleich<select data-e="b-op">${["=", "≠", "<", ">", "in"].map((o) => `<option ${o === b.op ? "selected" : ""}>${o}</option>`).join("")}</select></label>
             <label class="feld">Wert<input type="text" data-e="b-wert" value="${esc(b.wert)}" placeholder="z. B. Klassenlehrperson" ${refWerte.length ? 'list="ref-werte"' : ""}></label>${refWerte.length ? `<datalist id="ref-werte">${refWerte.map((w) => `<option value="${esc(w)}">`).join("")}</datalist>` : ""}
           </div><p class="small muted">«in»: Werte mit Komma trennen. Wert kann ein Platzhalter sein, z. B. <code>{pensumAlt}</code>. Bei einer Verzweigung wartet der Schritt auf den Entscheid; entfällt er, entfallen auch die Schritte, die nur auf ihn warten. Der Schritt muss nach dem entscheidenden Schritt eingeplant sein.</p>
@@ -1788,9 +1788,9 @@
     const feld = (f) => {
       const w = f.wert == null ? "" : f.wert;
       const id = "frm-" + f.key;
-      if (f.typ === "auswahl") return `<label class="feld" for="${id}">${esc(f.label)}<select id="${id}" data-f="${esc(f.key)}">${f.werte.map((x) => { const [v, l] = Array.isArray(x) ? x : [x, x]; return `<option value="${esc(v)}" ${String(v) === String(w) ? "selected" : ""}>${esc(l)}</option>`; }).join("")}</select></label>`;
-      if (f.typ === "textarea") return `<label class="feld" for="${id}" style="width:100%">${esc(f.label)}${f.pflicht ? " *" : ""}<textarea id="${id}" data-f="${esc(f.key)}" rows="3" style="width:100%">${esc(w)}</textarea></label>`;
-      return `<label class="feld" for="${id}">${esc(f.label)}${f.pflicht ? " *" : ""}<input id="${id}" type="${f.typ === "datum" ? "date" : f.typ === "zahl" ? "number" : "text"}" data-f="${esc(f.key)}" value="${esc(w)}"></label>`;
+      if (f.typ === "auswahl") return `<label class="feld" for="${esc(id)}">${esc(f.label)}<select id="${esc(id)}" data-f="${esc(f.key)}">${f.werte.map((x) => { const [v, l] = Array.isArray(x) ? x : [x, x]; return `<option value="${esc(v)}" ${String(v) === String(w) ? "selected" : ""}>${esc(l)}</option>`; }).join("")}</select></label>`;
+      if (f.typ === "textarea") return `<label class="feld" for="${esc(id)}" style="width:100%">${esc(f.label)}${f.pflicht ? " *" : ""}<textarea id="${esc(id)}" data-f="${esc(f.key)}" rows="3" style="width:100%">${esc(w)}</textarea></label>`;
+      return `<label class="feld" for="${esc(id)}">${esc(f.label)}${f.pflicht ? " *" : ""}<input id="${esc(id)}" type="${f.typ === "datum" ? "date" : f.typ === "zahl" ? "number" : "text"}" data-f="${esc(f.key)}" value="${esc(w)}"></label>`;
     };
     d.innerHTML = `<div class="editor" data-glossary-ignore><h2>${esc(titel)}</h2>${text ? `<p class="small" style="white-space:pre-line">${esc(text)}</p>` : ""}<div class="formzeile">${felder.map(feld).join("")}</div><p class="small" id="frm-fehler" role="alert" style="color:var(--destructive)"></p>
       <div class="formzeile" style="justify-content:flex-end;margin-top:.75rem"><button class="btn" data-frm="nein">Abbrechen</button><button class="btn primaer" data-frm="ja">${esc(okText)}</button></div></div>`;

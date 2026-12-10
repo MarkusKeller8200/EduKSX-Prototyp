@@ -383,10 +383,10 @@
     const kuerzenK = (t, n) => (t.length > n ? t.slice(0, n - 1) + "…" : t);
     function steuerung(text, art) {
       return `<div class="formzeile" style="align-items:center;margin:.5rem 0">
-        <button class="btn klein" data-aktion="kal-blaettern" data-art="${art}" data-schritt="-1" aria-label="zurück">‹</button>
+        <button class="btn klein" data-aktion="kal-blaettern" data-art="${esc(art)}" data-schritt="-1" aria-label="zurück">‹</button>
         <strong style="min-width:14rem;text-align:center">${esc(text)}</strong>
-        <button class="btn klein" data-aktion="kal-blaettern" data-art="${art}" data-schritt="1" aria-label="weiter">›</button>
-        <button class="btn klein" data-aktion="kal-blaettern" data-art="${art}" data-schritt="0">Heute</button>
+        <button class="btn klein" data-aktion="kal-blaettern" data-art="${esc(art)}" data-schritt="1" aria-label="weiter">›</button>
+        <button class="btn klein" data-aktion="kal-blaettern" data-art="${esc(art)}" data-schritt="0">Heute</button>
         <label class="small"><input type="checkbox" data-aktion="kal-filter" data-f="mitFristen" ${S().kal.mitFristen !== false ? "checked" : ""}> Fristen der Abläufe (⏱)</label>
         <button class="btn klein" data-aktion="kal-ics" title="Termine des gewählten Zeitraums als iCalendar-Datei (für Outlook, Apple Kalender u. a.)">⤓ ICS</button>
       </div>`;
@@ -461,7 +461,7 @@
           <div class="karte"><div class="zahl">${ueber.length}</div><div class="titel">${ueber.length ? "⚠ " : ""}überfällig, nicht erledigt</div></div>
           <div class="karte"><div class="zahl">${verkn.size}</div><div class="titel">Ereignisse mit Ablauf verknüpft</div></div>
         </div>
-        ${naechste.length && ansicht !== "schuljahre" ? `<div class="karte demnaechst"><h2>Als Nächstes</h2><ul class="infoliste">${naechste.map((o) => `<li><button class="link" data-aktion="kal-oeffnen" data-id="${o.ev.id}" data-von="${o.von}">${esc(o.ev.titel)}</button> <span class="small muted">${istSerie(o.ev) ? datumKurz(o.von) + " · " + esc(regelKurz(o.ev)) : wann(o)}</span> ${statusBadge(o)} ${o.ev.flow ? `<span class="badge violett" title="Mit Ablaufvorlage verknüpft">⇢ Ablauf</span>` : ""}</li>`).join("")}</ul></div>` : ""}
+        ${naechste.length && ansicht !== "schuljahre" ? `<div class="karte demnaechst"><h2>Als Nächstes</h2><ul class="infoliste">${naechste.map((o) => `<li><button class="link" data-aktion="kal-oeffnen" data-id="${esc(o.ev.id)}" data-von="${esc(o.von)}">${esc(o.ev.titel)}</button> <span class="small muted">${istSerie(o.ev) ? datumKurz(o.von) + " · " + esc(regelKurz(o.ev)) : esc(wann(o))}</span> ${statusBadge(o)} ${o.ev.flow ? `<span class="badge violett" title="Mit Ablaufvorlage verknüpft">⇢ Ablauf</span>` : ""}</li>`).join("")}</ul></div>` : ""}
         ${ansicht === "schuljahre" ? "" : filterLeiste()}
         <div class="reiter" role="tablist">
           <button role="tab" aria-selected="${ansicht === "monat"}" data-aktion="reiter" data-ziel="#/kalender/monat">Monat</button>
@@ -514,13 +514,13 @@
           const o = it.o, s = status(o);
           const punkt = !o.serie && it.c2 < it.cv;
           const text = o.serie ? `↻ ${o.ev.titel} · ${regelKurz(o.ev)}` : `${s[0] === "erfolg" ? "✓ " : s[0] === "fehler" ? "! " : ""}${o.ev.zeit.regel ? "↻ " : ""}${o.ev.titel}`;
-          html += `<button class="zl-item b-${(B[b] || ["", "neutral"])[1]} st-${o.serie ? "serie" : s[0]} ${punkt ? "punkt" : ""} ${o.serie ? "serie" : ""}" style="grid-row:${row + it.l};grid-column:${it.c1 + 1} / ${it.cv + 2}" data-aktion="kal-oeffnen" data-id="${o.ev.id}" data-von="${o.von}" title="${esc(o.ev.titel)} – ${esc(o.serie ? zeitregel(o.ev) + ", nächstes " + datumKurz(o.von) : wann(o))} – ${s[2]}${o.ev.flow ? " – mit Ablauf verknüpft" : ""}">${o.ev.flow ? "⇢ " : ""}${esc(text)}</button>`;
+          html += `<button class="zl-item b-${(B[b] || ["", "neutral"])[1]} st-${o.serie ? "serie" : s[0]} ${punkt ? "punkt" : ""} ${o.serie ? "serie" : ""}" style="grid-row:${row + it.l};grid-column:${it.c1 + 1} / ${it.cv + 2}" data-aktion="kal-oeffnen" data-id="${esc(o.ev.id)}" data-von="${esc(o.von)}" title="${esc(o.ev.titel)} – ${esc(o.serie ? zeitregel(o.ev) + ", nächstes " + datumKurz(o.von) : wann(o))} – ${s[2]}${o.ev.flow ? " – mit Ablauf verknüpft" : ""}">${o.ev.flow ? "⇢ " : ""}${esc(text)}</button>`;
         });
         row += n;
       });
       schuljahre().forEach((sj) => (sj.ferien || []).filter((fe) => fe.art !== "anlass" && fe.bis >= p.von && fe.von <= p.bis).forEach((fe) => {
         const a = fe.von < p.von ? p.von : fe.von, b = fe.bis > p.bis ? p.bis : fe.bis;
-        html += `<div class="zl-ferien ${fe.art}" style="grid-row:2 / ${row};grid-column:${col(a) + 1} / ${col(b) + 2}" title="${esc(fe.name)}: ${datumKurz(fe.von)} – ${datumKurz(fe.bis)}">${fe.art === "ferien" ? `<span>${esc(fe.name.replace("ferien", ""))}</span>` : ""}</div>`;
+        html += `<div class="zl-ferien ${esc(fe.art)}" style="grid-row:2 / ${row};grid-column:${col(a) + 1} / ${col(b) + 2}" title="${esc(fe.name)}: ${datumKurz(fe.von)} – ${datumKurz(fe.bis)}">${fe.art === "ferien" ? `<span>${esc(fe.name.replace("ferien", ""))}</span>` : ""}</div>`;
       }));
       marken.forEach(([d, t]) => { html += `<div class="zl-marke" style="grid-row:2 / ${row};grid-column:${col(d) + 1}" title="${esc(t)}: ${datumKurz(d)}"><span>${esc(t)}</span></div>`; });
       const h = S().heute;
@@ -536,8 +536,8 @@
         const v = o.ev.flow ? X.vorlageVon(o.ev.flow) : null;
         const teil = o.ev.teil.length ? `<div class="small muted">Teilaufgaben ${o.ev.teil.filter((t, i) => teilErledigt(o, i)).length}/${o.ev.teil.length}</div>` : "";
         const info = o.info && !o.serie ? `<div class="small muted">${esc(o.info)}</div>` : "";
-        return `<tr class="${erledigt(o) ? "blass" : ""}"><td class="small" style="white-space:nowrap">${o.serie ? `nächstes ${datumKurz(o.von)}` : wann(o)}</td>
-          <td><button class="link" data-aktion="kal-oeffnen" data-id="${o.ev.id}" data-von="${o.von}">${esc(o.ev.titel)}</button>${info}${teil}</td>
+        return `<tr class="${erledigt(o) ? "blass" : ""}"><td class="small" style="white-space:nowrap">${o.serie ? `nächstes ${datumKurz(o.von)}` : esc(wann(o))}</td>
+          <td><button class="link" data-aktion="kal-oeffnen" data-id="${esc(o.ev.id)}" data-von="${esc(o.von)}">${esc(o.ev.titel)}</button>${info}${teil}</td>
           <td>${bereichBadge(o.ev.bereich)}</td><td>${zustaendigText(o.ev)}</td>
           <td class="small">${esc(o.ev.zeit.regel ? zeitregel(o.ev) : regelKurz(o.ev))}</td>
           <td class="small">${v ? `<span class="badge violett">⇢ ${esc(v.titel)}</span>` : `<span class="muted">–</span>`}</td>
@@ -548,7 +548,7 @@
       html += rest.map((o) => {
         const m = (o.von < p.von ? p.von : o.von).slice(0, 7);
         let kopf = "";
-        if (m !== monat) { monat = m; kopf = `<tr class="monat"><th colspan="7">${MONATE[Number(m.slice(5)) - 1]} ${m.slice(0, 4)}</th></tr>`; }
+        if (m !== monat) { monat = m; kopf = `<tr class="monat"><th colspan="7">${MONATE[Number(m.slice(5)) - 1]} ${esc(m.slice(0, 4))}</th></tr>`; }
         return kopf + zeile(o);
       }).join("");
       return `<div class="tabelle-wrap"><table><thead><tr><th>Wann</th><th>Ereignis</th><th>Bereich</th><th>Zuständig</th><th>Zeitregel</th><th>Ablauf</th><th>Status</th></tr></thead><tbody>${html}</tbody></table></div>`;
@@ -562,10 +562,10 @@
         const plan = inQ.filter((o) => o.ev.quelle === "plan");
         const jaehrlich = plan.filter((o) => !o.ev.jahr), einmalig = plan.filter((o) => o.ev.jahr);
         const weitere = inQ.length - plan.length;
-        const li = (o) => `<li><button class="link" data-aktion="kal-oeffnen" data-id="${o.ev.id}" data-von="${o.von}">${erledigt(o) ? "✓ " : ""}${esc(o.ev.titel)}</button>${o.ev.flow ? ` <span class="badge violett">⇢</span>` : ""}</li>`;
+        const li = (o) => `<li><button class="link" data-aktion="kal-oeffnen" data-id="${esc(o.ev.id)}" data-von="${esc(o.von)}">${erledigt(o) ? "✓ " : ""}${esc(o.ev.titel)}</button>${o.ev.flow ? ` <span class="badge violett">⇢</span>` : ""}</li>`;
         return `<div class="karte quartal"><h2>Q${n} <span class="small muted">${QUARTAL[n]}</span></h2>
           ${jaehrlich.length ? `<h3 class="small muted">jährlich</h3><ul>${jaehrlich.map(li).join("")}</ul>` : ""}
-          ${einmalig.length ? `<h3 class="small muted">nur ${einmalig[0].ev.jahr} (DigiLex)</h3><ul class="einmalig">${einmalig.map(li).join("")}</ul>` : ""}
+          ${einmalig.length ? `<h3 class="small muted">nur ${esc(einmalig[0].ev.jahr)} (DigiLex)</h3><ul class="einmalig">${einmalig.map(li).join("")}</ul>` : ""}
           ${weitere ? `<p class="small muted">+ ${weitere} weitere Termine – <a href="#/kalender/liste">Liste</a></p>` : ""}
           ${!inQ.length ? `<p class="muted small">Keine Ereignisse.</p>` : ""}</div>`;
       };
@@ -575,7 +575,7 @@
     function schuljahresAnsicht() {
       const darf = ["SV", "SL"].includes(S().rolle);
       const sjs = schuljahre();
-      const feld = (sj, k) => `<td><input type="date" value="${esc(sj[k])}" data-aktion="kal-sj" data-sj="${esc(sj.name)}" data-k="${k}" ${darf ? "" : "disabled"} aria-label="${esc(sj.name)} ${k}"></td>`;
+      const feld = (sj, k) => `<td><input type="date" value="${esc(sj[k])}" data-aktion="kal-sj" data-sj="${esc(sj.name)}" data-k="${esc(k)}" ${darf ? "" : "disabled"} aria-label="${esc(sj.name)} ${esc(k)}"></td>`;
       const pruef = (sj) => {
         const f = [];
         if (!(sj.beginn < sj.semesterende1 && sj.semesterende1 < sj.semesterwechsel && sj.semesterwechsel < sj.ende)) f.push("Reihenfolge Beginn < Semesterende < Semesterwechsel < Ende");
@@ -600,13 +600,13 @@
             ${ferien.map(({ fe, i }) => `<tr><td><input type="text" value="${esc(fe.name)}" data-aktion="kal-fe" data-sj="${esc(sj.name)}" data-i="${i}" data-k="name" ${darf ? "" : "disabled"} aria-label="Bezeichnung"></td>
               <td><input type="date" value="${esc(fe.von)}" data-aktion="kal-fe" data-sj="${esc(sj.name)}" data-i="${i}" data-k="von" ${darf ? "" : "disabled"} aria-label="von"></td>
               <td><input type="date" value="${esc(fe.bis)}" data-aktion="kal-fe" data-sj="${esc(sj.name)}" data-i="${i}" data-k="bis" ${darf ? "" : "disabled"} aria-label="bis"></td>
-              <td><select data-aktion="kal-fe" data-sj="${esc(sj.name)}" data-i="${i}" data-k="art" ${darf ? "" : "disabled"} aria-label="Art">${Object.entries(FERIENART).map(([k, n]) => `<option value="${k}" ${k === fe.art ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></td>
+              <td><select data-aktion="kal-fe" data-sj="${esc(sj.name)}" data-i="${i}" data-k="art" ${darf ? "" : "disabled"} aria-label="Art">${Object.entries(FERIENART).map(([k, n]) => `<option value="${esc(k)}" ${k === fe.art ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></td>
               <td class="zahl">${tageZwischen(fe.von, fe.bis) + 1}</td>
               <td>${darf ? `<button class="btn klein gefahr" data-aktion="kal-fe-weg" data-sj="${esc(sj.name)}" data-i="${i}" aria-label="Eintrag löschen">✕</button>` : ""}</td></tr>`).join("")}
             </tbody></table></div>${darf ? `<p style="margin-top:.5rem"><button class="btn klein" data-aktion="kal-fe-neu" data-sj="${esc(sj.name)}">＋ Ferien oder schulfreier Tag</button></p>` : ""}</div></details>`;
         }).join("")}
         <div class="spalten" style="margin-top:1rem">
-          <div class="karte"><h2>Ereignisse mit Schuljahres- oder Ferienbezug (${verwendet.length})</h2><ul class="infoliste">${verwendet.map((ev) => `<li><button class="link" data-aktion="kal-oeffnen" data-id="${ev.id}">${esc(ev.titel)}</button> <span class="small muted">${esc(zeitregel(ev))}${ev.ferien ? " · in Ferien: " + esc(FERIENREGEL.find((x) => x[0] === ev.ferien)[1]) : ""}</span></li>`).join("") || `<li class="muted">keine</li>`}</ul></div>
+          <div class="karte"><h2>Ereignisse mit Schuljahres- oder Ferienbezug (${verwendet.length})</h2><ul class="infoliste">${verwendet.map((ev) => `<li><button class="link" data-aktion="kal-oeffnen" data-id="${esc(ev.id)}">${esc(ev.titel)}</button> <span class="small muted">${esc(zeitregel(ev))}${ev.ferien ? " · in Ferien: " + esc(FERIENREGEL.find((x) => x[0] === ev.ferien)[1]) : ""}</span></li>`).join("") || `<li class="muted">keine</li>`}</ul></div>
           <div class="karte"><h2>Feiertage ${y} (Kanton Zürich)</h2><p class="small muted">Für die Zeitregel «Arbeitstage» (Montag–Freitag ohne diese Tage).</p><ul class="infoliste">${feiertage(y).liste.map(([d, t]) => `<li>${datumKurz(d)} <span class="small muted">${esc(t)}</span></li>`).join("")}</ul></div>
         </div>`;
     }
@@ -654,7 +654,7 @@
         <p>${bereichBadge(ev.bereich)} ${o ? statusBadge(o) : ""} <span class="small muted">${esc(zeitregel(ev))}${ev.ferien ? " · fällt der Termin in Ferien/schulfreie Tage: " + esc(FERIENREGEL.find((x) => x[0] === ev.ferien)[1]) : ""}</span></p>
         <div class="feldliste">
           <div class="feldzeile"><span class="muted">Vorkommen</span><span>${o ? (o.von === o.bis ? datumKurz(o.von) : `${datumKurz(o.von)} – ${datumKurz(o.bis)}`) + (o.info ? ` <span class="small muted">(${esc(o.info)})</span>` : "") : "– (Schuljahresdaten erfasst?)"}</span></div>
-          ${kommende.length ? `<div class="feldzeile"><span class="muted">Weitere</span><span class="small">${kommende.map((x) => `<button class="link" data-aktion="kal-oeffnen" data-id="${ev.id}" data-von="${x.von}">${datumKurz(x.von)}</button>`).join(" · ")}</span></div>` : ""}
+          ${kommende.length ? `<div class="feldzeile"><span class="muted">Weitere</span><span class="small">${kommende.map((x) => `<button class="link" data-aktion="kal-oeffnen" data-id="${esc(ev.id)}" data-von="${esc(x.von)}">${datumKurz(x.von)}</button>`).join(" · ")}</span></div>` : ""}
           <div class="feldzeile"><span class="muted">Zuständigkeit</span><span>${rollen.length ? rollen.map(([r, z]) => `<span class="rolle" title="${esc(D.KAL_ROLLEN[r] || r)}">${esc(r)}</span> ${esc(z)}`).join(" · ") : `<span class="muted">noch offen</span>`}</span></div>
         </div>
         ${rollen.length ? `<p class="small muted">A = Abnahme · E = Entscheid · V = Verantwortung · M = Mitarbeit</p>` : ""}
@@ -662,11 +662,11 @@
         ${ev.teil.length && o ? `<h3>Teilaufgaben</h3><ul class="teilliste">${ev.teil.map((t, i) => `<li><label><input type="checkbox" data-aktion="kal-teil" data-key="${esc(o.key + "#" + i)}" ${teilErledigt(o, i) ? "checked" : ""}> ${esc(t[0])}</label> <span class="small muted">${datumKurz(`${o.von.slice(0, 4)}-${t[1]}`)}</span></li>`).join("")}</ul>` : ""}
         <h3>Verknüpfter Ablauf</h3>
         <div class="formzeile">
-          <label class="feld">Ablaufvorlage<select data-aktion="kal-flow" ${darf ? "" : "disabled"}><option value="">– kein Ablauf –</option>${S().vorlagen.map((x) => `<option value="${x.id}" ${x.id === ev.flow ? "selected" : ""}>${esc(x.titel)} (v${x.version}${x.status === "entwurf" ? ", Entwurf" : ""})</option>`).join("")}</select></label>
+          <label class="feld">Ablaufvorlage<select data-aktion="kal-flow" ${darf ? "" : "disabled"}><option value="">– kein Ablauf –</option>${S().vorlagen.map((x) => `<option value="${esc(x.id)}" ${x.id === ev.flow ? "selected" : ""}>${esc(x.titel)} (v${esc(x.version)}${x.status === "entwurf" ? ", Entwurf" : ""})</option>`).join("")}</select></label>
           ${v ? `<button class="btn primaer" data-aktion="kal-starten" ${startbar ? "" : 'disabled title="Vorlage ist noch nicht freigegeben"'}>▶ Ablauf starten</button>` : ""}
         </div>
         <p class="small muted">${v && o ? `Beim Start wird das Datum dieses Vorkommens (${datumKurz(o.bis)}) als «${esc(v.stichtag)}» vorgeschlagen; ${esc(v.titel)} plant die Schritte von dort aus.` : "Noch keine Vorlage verknüpft – später z. B. Beschaffung, Schuljahreswechsel oder On-/Offboarding."}</p>
-        ${laeufe.length ? `<ul class="infoliste">${laeufe.map((l) => `<li><a href="#/lauf/${l.id}" data-aktion="kal-schliessen">${esc(l.titel)}: ${esc(l.kontext.person)}</a> <span class="small muted">${l.abgeschlossen ? "✓ abgeschlossen" : X.fortschritt(l)[2] + " %"}</span></li>`).join("")}</ul>` : ""}
+        ${laeufe.length ? `<ul class="infoliste">${laeufe.map((l) => `<li><a href="#/lauf/${esc(l.id)}" data-aktion="kal-schliessen">${esc(l.titel)}: ${esc(l.kontext.person)}</a> <span class="small muted">${l.abgeschlossen ? "✓ abgeschlossen" : X.fortschritt(l)[2] + " %"}</span></li>`).join("")}</ul>` : ""}
         <div class="formzeile" style="justify-content:flex-end;margin-top:1rem">
           ${darf ? `<button class="btn" data-aktion="kal-bearbeiten">✎ Bearbeiten</button>` : ""}
           ${o ? `<button class="btn" data-aktion="kal-erledigt" data-key="${esc(o.key)}">${erledigt(o) ? "↺ Wieder offen" : ev.zeit.regel ? "✓ Dieses Vorkommen erledigt" : "✓ Als erledigt markieren"}</button>` : ""}
@@ -691,13 +691,13 @@
     function formular() {
       const ev = K.ev, z = ev.zeit;
       const art = artVon(z);
-      const datumFeld = (key, wert) => `<input type="text" data-k="${key}" value="${esc(wert || "")}" placeholder="MM-TT" pattern="\\d{2}-\\d{2}" style="width:6rem">`;
+      const datumFeld = (key, wert) => `<input type="text" data-k="${esc(key)}" value="${esc(wert || "")}" placeholder="MM-TT" pattern="\\d{2}-\\d{2}" style="width:6rem">`;
       const j0 = Number(S().heute.slice(0, 4));
-      const sel = (k, liste, wert, neu) => `<select data-k="${k}" ${neu ? 'data-neu-zeichnen="1"' : ""}>${liste.map(([v, t]) => `<option value="${esc(v)}" ${String(v) === String(wert) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>`;
+      const sel = (k, liste, wert, neu) => `<select data-k="${esc(k)}" ${neu ? 'data-neu-zeichnen="1"' : ""}>${liste.map(([v, t]) => `<option value="${esc(v)}" ${String(v) === String(wert) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>`;
       const vRichtung = Number(z.versatz || 0) < 0 ? "vor" : Number(z.versatz || 0) > 0 ? "nach" : "am";
       let params = "";
       if (art === "q") params = `<label class="feld">Quartal${sel("q", [1, 2, 3, 4].map((n) => [n, `Q${n} (${QUARTAL[n]})`]), z.q || 1)}</label>`;
-      if (art === "kw") params = `<label class="feld">Kalenderwoche<input type="number" min="1" max="53" data-k="kw" value="${z.kw || 1}"></label>`;
+      if (art === "kw") params = `<label class="feld">Kalenderwoche<input type="number" min="1" max="53" data-k="kw" value="${esc(z.kw || 1)}"></label>`;
       if (art === "am") params = `<label class="feld">Datum (MM-TT)${datumFeld("am", z.am)}</label>`;
       if (art === "zeitraum") params = `<label class="feld">von (MM-TT)${datumFeld("von", z.von)}</label><label class="feld">bis (MM-TT)${datumFeld("bis", z.bis)}</label>`;
       if (art === "stichtag") params = `<label class="feld">Anzahl<input type="number" min="0" data-k="anzahl" value="${Math.abs(Number(z.versatz || 0))}" style="width:5rem"></label>
@@ -723,13 +723,13 @@
           <label class="feld">Gültig${sel("jahr", [["", "jedes Jahr"]].concat(artErlaubt("jahr") || (aktiv("intervalle") && aktiv("intervalle").has("jahr")) || ev.jahr ? [[j0, `nur ${j0}`], [j0 + 1, `nur ${j0 + 1}`]] : []), ev.jahr || "")}</label>
         </div>
         <fieldset><legend>Zeitregel</legend><div class="formzeile">
-          <label class="feld">Art<select data-k="art" data-neu-zeichnen="1">${ARTEN.map(([g, l]) => [g, l.filter(([v]) => artErlaubt(v) || v === art)]).filter(([, l]) => l.length).map(([g, l]) => `<optgroup label="${esc(g)}">${l.map(([v, t]) => `<option value="${v}" ${v === art ? "selected" : ""}>${esc(t)}${artErlaubt(v) ? "" : " (inaktiv)"}</option>`).join("")}</optgroup>`).join("")}</select></label>
+          <label class="feld">Art<select data-k="art" data-neu-zeichnen="1">${ARTEN.map(([g, l]) => [g, l.filter(([v]) => artErlaubt(v) || v === art)]).filter(([, l]) => l.length).map(([g, l]) => `<optgroup label="${esc(g)}">${l.map(([v, t]) => `<option value="${esc(v)}" ${v === art ? "selected" : ""}>${esc(t)}${artErlaubt(v) ? "" : " (inaktiv)"}</option>`).join("")}</optgroup>`).join("")}</select></label>
           ${params}
         </div>
         ${SERIE.includes(art) ? "" : `<div class="formzeile"><label class="feld">Fällt ein Termin auf einen Nicht-Schultag (Ferien, schulfrei, Wochenende, Feiertag)${sel("ferienregel", FERIENREGEL, ev.ferien || "", true)}</label></div>`}
         <p class="small muted">Zur Wahl stehen die aktiven <a href="#/einstellungen/intervalle" data-aktion="kal-schliessen">Intervalle</a> und <a href="#/einstellungen/zeitpunkte" data-aktion="kal-schliessen">Zeitpunkte</a>.</p>
         <p class="small muted">Vorschau: ${esc(zeitregel(ev))} → <strong>${esc(probe)}</strong> <button class="btn klein" data-aktion="kal-vorschau">↻ aktualisieren</button></p></fieldset>
-        <fieldset><legend>Zuständigkeit</legend><div class="rollenraster">${Object.entries(D.KAL_ROLLEN).map(([r, n]) => `<label class="feld" title="${esc(n)}">${esc(r)}<select data-rolle="${r}">${["", "A", "E", "V", "M", "E/V", "M/E", "M/V"].map((w) => `<option ${w === (ev.rollen[r] || "") ? "selected" : ""}>${w}</option>`).join("")}</select></label>`).join("")}</div>
+        <fieldset><legend>Zuständigkeit</legend><div class="rollenraster">${Object.entries(D.KAL_ROLLEN).map(([r, n]) => `<label class="feld" title="${esc(n)}">${esc(r)}<select data-rolle="${esc(r)}">${["", "A", "E", "V", "M", "E/V", "M/E", "M/V"].map((w) => `<option ${w === (ev.rollen[r] || "") ? "selected" : ""}>${esc(w)}</option>`).join("")}</select></label>`).join("")}</div>
           <p class="small muted">A = Abnahme · E = Entscheid · V = Verantwortung · M = Mitarbeit</p></fieldset>
         <label class="feld" style="margin-top:.6rem">Notiz<textarea data-k="notiz" rows="2" style="width:100%">${esc(ev.notiz)}</textarea></label>
         <p class="small muted">Teilaufgaben: ${ev.teil.length ? ev.teil.map((t) => esc(t[0])).join(" · ") : "keine"} (im Prototyp nicht bearbeitbar)</p>
@@ -740,7 +740,7 @@
     }
     function formularLesen() {
       const d = document.getElementById("kal-dlg");
-      const q = (k) => d.querySelector(`[data-k="${k}"]`);
+      const q = (k) => d.querySelector(`[data-k="${esc(k)}"]`);
       const wert = (k, sonst) => (q(k) ? q(k).value : sonst);
       const ev = K.ev;
       ev.titel = q("titel").value.trim();
