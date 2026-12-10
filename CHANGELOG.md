@@ -6,6 +6,12 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Geändert
+
+- **EduKSX-Flow 0.17.3 (10.12.2026, #119, #121):** Entscheide E21 (Review nur bei geändertem Paragrafen) und E23
+  (Merkblätter von Behörden in EduKSX-Codex) beschlossen und auf der Seite «Rechtsgrundlagen» vermerkt; Issues
+  #107–#122 nachgetragen.
+
 ## [0.1.0] – 2026-12-10
 
 ### Hinzugefügt

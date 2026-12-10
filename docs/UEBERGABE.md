@@ -40,8 +40,8 @@ gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 
 Blueprint von 0.8.1 auf 0.10.0 nachgeführt. Entscheide 10.12.2026: Release-Regel gilt (`meilenstein_pflicht = true`);
 GITHUB-ABLAUF, UNTERSTUETZEN und KONZEPT-VORLAGE auf die neue Vorlage; Datenschutz-Werte aus dem Steckbrief. CodeQL-Funde
-#102–#105 behoben (EduKSX-Flow 0.17.2, #139), Release 0.1.0 am 10.12.2026 freigegeben. Offen: Testliste in #137;
-PR #123 (Flow 0.17.1) braucht nach 0.17.2 eine neue Versionsnummer.
+#102–#105 behoben (EduKSX-Flow 0.17.2, #139), Release 0.1.0 am 10.12.2026 freigegeben. #137 getestet und
+geschlossen. PR #123 (Entscheide E21 und E23) als Flow 0.17.3 nachgeführt; Testliste im PR.
 
 ### Sitzung 2026-11-24 (02:10–04:30) – EduKSX-Flow 0.7.0 bis 0.17.0 (Engine Stufen 1–3, Einstellungen)
 
@@ -62,9 +62,9 @@ PR #123 (Flow 0.17.1) braucht nach 0.17.2 eine neue Versionsnummer.
 - **0.17.0 (auf Wunsch, 08:15):** Rechtsgrundlagen als Teil von EduKSX-Codex gekennzeichnet; Codex-Auszug
   (`tools/flow_codex_auszug.py`), Abgleich neuer Fassungen, Schnittstelle im Konzept 5b (E20–E24 zu entscheiden).
 - **Infrastruktur:** `seite.yml` wiederholt das Bereitstellen einmal nach 60 s (zeitweise «No artifacts named
-  github-pages»). Pushes gingen direkt auf `main` und umgingen die Regel «nur über Pull Request» – `gh` war nicht
-  angemeldet; künftig Branch + PR.
-- **Offen:** Issues für 0.7–0.16 nachtragen (sobald `gh` angemeldet); fachliche Prüfung gemäss PRUEFLISTE.md;
+  github-pages»). Pushes bis 0.17.0 gingen direkt auf `main` (Regel «nur über Pull Request» umgangen); ab jetzt Branch + PR.
+- **Issues:** #107–#116 (0.7–0.17, Beta-Test), #117–#122 (Entscheide E19–E24; E21, E23 beschlossen). `gh api` (REST) funktioniert, GraphQL nicht – PRs über `gh api …/pulls`.
+- **Offen:** fachliche Prüfung gemäss PRUEFLISTE.md;
   Stufe 4 (Kennzahlen) erst mit Personalvertretung und Datenschutz; Organisationseinheiten, Funktionspostfächer,
   ICS-Abo mit fester Adresse (braucht Server); Prototyp EduKSX-Organization (E15) nach Freigabe.
 - **Testen:** Playwright-Szenarien liegen nicht im Repo (nur in der Sitzung); `python3 tools/pruefen.py` grün
