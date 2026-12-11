@@ -8,6 +8,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- **Blueprint 0.11.0 übernommen (11.12.2026, #144):** neue Prüfsummen-Datei `.github/blueprint/DATEIEN`, neue
+  Einstellungen `release_workflow`, `eigene_dateien` und `[renovate]` mit Vorgabewert; `pruefungen.yml` bleibt mit
+  dem neueren `setup-node` v7.2.0.
 - **Namen nach UI-Konzept M1 und Vorschaubild M5 (10.12.2026, #72):** Prototypen heissen `EduKSX-<Begriff>` mit
   deutschem Untertitel wie im Modulregister (Flow «Abläufe und Termine», Codex «Systematische Rechtssammlungen», Sign
   «Unterschriften», Time «Zeiterfassung», Experience «Bedienoberflächen»); Vorschaubild in Dunkelblau/Orange.

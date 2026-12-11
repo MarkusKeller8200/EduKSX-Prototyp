@@ -36,6 +36,12 @@ Schliessen erst nach «getestet ok» bzw. abgehakter Testliste.
 Neueste oben. Je Sitzung: Datum und Zeit, Thema, umgesetzte Issues, Entscheide (mit Datum), Offenes. Ältere Sitzungen
 gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 
+### Sitzung 2026-12-11 – Blueprint 0.11.0, #144
+
+Blueprint von 0.10.0 auf 0.11.0 nachgeführt. `pruefungen.yml` bleibt (Projekt hat das neuere `setup-node`), in DATEIEN
+deshalb «offen» bis zum nächsten Blueprint-Stand. Die neue Schema-Prüfung kennt `meilensteine.zuordnung` noch nicht;
+Korrektur im Blueprint vorgeschlagen.
+
 ### Sitzung 2026-12-10 – Blueprint 0.10.0, #137
 
 Blueprint von 0.8.1 auf 0.10.0 nachgeführt. Entscheide 10.12.2026: Release-Regel gilt (`meilenstein_pflicht = true`);
