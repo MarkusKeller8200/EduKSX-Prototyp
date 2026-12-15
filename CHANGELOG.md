@@ -6,6 +6,15 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+
+- **Prototyp EduKSX-Licence – Lizenzportal 0.1.0 (15.12.2026, #148):** klickbare Demo-Ansicht des Lizenzportals
+  der Schule unter `prototypen/lizenzportal/` mit Rollenwechsel (Lehrperson, Leitung, Schulleitung, Verwaltung, ICT):
+  Produktkatalog, Warenkorb mit Bestellfenstern, Genehmigung nach Betrag und Punktekonto mit Stellvertretung,
+  Beschaffung mit CSV-Export und Wareneingang, Lizenzeingang, Kontingente mit Belegung, Zuweisungen und
+  protokollierten Codes, Punktekonten, Genehmigungsabläufe, Organisation und Personenimport. Label
+  `prototyp:licence` und Meilenstein «EduKSX-Licence – Lizenzportal» in `.github/blueprint.toml`.
+
 ### Geändert
 
 - **Blueprint 0.11.0 übernommen (11.12.2026, #144):** neue Prüfsummen-Datei `.github/blueprint/DATEIEN`, neue

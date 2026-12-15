@@ -36,6 +36,14 @@ Schliessen erst nach «getestet ok» bzw. abgehakter Testliste.
 Neueste oben. Je Sitzung: Datum und Zeit, Thema, umgesetzte Issues, Entscheide (mit Datum), Offenes. Ältere Sitzungen
 gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 
+### Sitzung 2026-12-15 – Prototyp EduKSX-Licence (Lizenzportal), #148
+
+Klickbare Demo-Ansicht des Lizenzportals der Schule (`edu-license-portal`) als `prototypen/lizenzportal/` (0.1.0),
+Branch `prototyp-licence`, PR an `main`. Label `prototyp:licence` und Meilenstein «EduKSX-Licence – Lizenzportal»
+über `.github/blueprint.toml` (entstehen nach dem Merge per «Einstellungen anwenden»; danach Label an #148 setzen).
+Offen: Abgrenzung EduKSX-Shop, Anrede du/Sie, Entwicklerbereich. Durchgeklickt mit Playwright (alle Rollen, keine
+Konsolenfehler); Szenario nicht im Repo.
+
 ### Sitzung 2026-12-11 – Blueprint 0.11.0, #144
 
 Blueprint von 0.10.0 auf 0.11.0 nachgeführt. `pruefungen.yml` bleibt (Projekt hat das neuere `setup-node`), in DATEIEN

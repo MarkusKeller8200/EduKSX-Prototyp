@@ -1,0 +1,64 @@
+/* EduKSX-Licence – Ergänzungen zum Grundstil (Farben nur über die Werte in eduksx.css) */
+
+.zaehler { margin-left: auto; font-size: .75rem; font-weight: 700; background: var(--primary); color: var(--primary-foreground); border-radius: 999px; padding: 0 .45rem; }
+.toast { position: fixed; right: 1rem; bottom: 1rem; z-index: 60; background: var(--foreground); color: var(--background); padding: .55rem .9rem; border-radius: var(--radius); font-size: .9rem; box-shadow: 0 4px 16px rgb(0 0 0 / .2); max-width: 28rem; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85rem; background: var(--muted); padding: .05rem .3rem; border-radius: 3px; letter-spacing: .03em; }
+code.code-offen { background: var(--secondary); color: var(--secondary-foreground); font-weight: 600; }
+.infoliste { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; }
+.infoliste li { padding: .5rem .7rem; border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px); background: var(--card); }
+
+/* Kopf: Rollenwahl */
+.rollenwahl { display: flex; align-items: center; gap: .4rem; }
+.rollenwahl select { max-width: 22rem; }
+
+/* Kacheln und Bausteine */
+a.kachel { text-decoration: none; color: inherit; display: block; }
+a.kachel:hover { background: var(--muted); }
+.kachel.hervor { border-color: var(--brand-orange); box-shadow: inset 4px 0 0 var(--brand-orange); }
+.karte.leer { text-align: center; padding: 1.5rem; display: grid; gap: .5rem; justify-items: center; }
+.karte.leer p { margin: 0; }
+.spalten.breit-links { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
+.karten-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: .9rem; }
+.zahl.klein-zahl { font-size: 1.05rem; }
+.badge.klein-badge { font-size: .7rem; padding: 0 .4rem; }
+.aktionen-zeile { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+.zeilenaktionen { display: flex; gap: .3rem; justify-content: flex-end; flex-wrap: wrap; }
+.fehlertext { color: var(--destructive); font-size: .85rem; margin: .25rem 0; min-height: 0; }
+.fehlertext:empty { display: none; }
+.checkzeile { display: flex; align-items: center; gap: .45rem; font-size: .9rem; margin: .25rem 0 .5rem; }
+.belegung { display: flex; align-items: center; gap: .5rem; }
+.belegung .balken { flex: 1; }
+.karte .balken { margin-top: .35rem; }
+.entscheid textarea { box-sizing: border-box; }
+.ablauf { margin: .25rem 0 .5rem; }
+
+/* Warenkorb: Reiter als Links */
+.reiter-links { display: flex; gap: .25rem; border-bottom: 1px solid var(--border); margin-bottom: 1rem; flex-wrap: wrap; }
+.reiter-links a { padding: .5rem .8rem; color: var(--muted-foreground); text-decoration: none; border-bottom: 3px solid transparent; font-size: .9rem; }
+.reiter-links a.aktiv { color: var(--foreground); font-weight: 600; border-bottom-color: var(--brand-orange); }
+
+/* Genehmigungsverlauf */
+ol.verlauf { list-style: none; margin: 0; padding: 0 0 0 1rem; border-left: 2px solid var(--border); display: grid; gap: .75rem; }
+ol.verlauf > li { position: relative; display: grid; gap: .2rem; }
+ol.verlauf > li::before { content: ""; position: absolute; left: calc(-1rem - 6px); top: .35rem; width: 10px; height: 10px; border-radius: 50%; background: var(--card); border: 2px solid var(--brand-violet); }
+.verlauf-kopf { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+details.frueher { margin-top: .75rem; }
+details.frueher summary { cursor: pointer; color: var(--muted-foreground); }
+ol.stufen { margin: .25rem 0 0; padding-left: 1.25rem; display: grid; gap: .25rem; }
+
+/* Organisation: Baum */
+ul.baum { list-style: none; margin: 0; padding: 0; }
+ul.baum ul.baum { padding-left: 1rem; border-left: 1px dashed var(--border); margin-left: .6rem; }
+.baum-zeile { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: .5rem; align-items: center; padding: .4rem 0; border-bottom: 1px solid var(--border); }
+.baum-zeile.inaktiv > span:first-child { opacity: .6; }
+
+/* Dialog */
+.dlg-inhalt { margin: .75rem 0; }
+.aktionen-fuss { display: flex; justify-content: flex-end; gap: .5rem; margin-top: 1rem; }
+
+@media (max-width: 900px) {
+  .spalten.breit-links { grid-template-columns: minmax(0, 1fr); }
+  .rollenwahl > span { display: none; }
+  .baum-zeile { grid-template-columns: minmax(0, 1fr); }
+}
+a.btn { text-decoration: none; }
