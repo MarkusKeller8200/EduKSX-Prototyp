@@ -1,0 +1,11 @@
+{
+  "name": "Lizenzportal",
+  "produkt": "EduKSX-Licence",
+  "icon": "licence",
+  "beschreibung": "Klickbare Demo-Ansicht des Lizenzportals der Schule: Produktkatalog, Warenkorb mit Bestellfenstern, Genehmigung nach Betrag und Punktekonto (mit Stellvertretung), Bündeln je Lieferant mit Export und Wareneingang, Lizenzeingang, Kontingente mit Belegung, Zuweisungen und protokollierten Codes, Punktekonten, Organisation und Personenimport – mit Rollenwechsel zwischen Lehrperson, Leitung, Schulleitung, Verwaltung und ICT.",
+  "version": "0.1.0",
+  "status": "in-arbeit",
+  "technik": "html",
+  "modul": "EduKSX-Licence",
+  "start": "index.html"
+}
