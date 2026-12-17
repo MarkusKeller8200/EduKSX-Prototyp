@@ -1,9 +1,8 @@
 name: milestone-admin
 
-# GitHub-Blueprint: Meilensteine per Kommentar verwalten (.github/blueprint/MILESTONE-ADMIN.md).
-# Nur einzeilige Kommentare von Owner, Mitgliedern oder Mitwirkenden (author_association); das Skript prüft zusätzlich
-# Repository, Admin-Issue ([workflows] admin_issue) und die Berechtigung: OWNER immer, weitere Konten nur aus
-# [workflows] milestone_admins in .github/blueprint.toml – so funktioniert es auch in Repositorys von Organisationen.
+# GitHub-Blueprint (#165): Aufruf des Workflows «milestone-admin.yml» des Blueprints statt einer Kopie ([aktualisieren]
+# workflows_als = "referenz"). Nicht von Hand ändern: Auslöser, Rechte und Version kommen aus dem Blueprint,
+# den neuen Stand bringt der Update-PR.
 on:
   issue_comment:
     types: [created]
@@ -13,18 +12,8 @@ permissions:
   issues: write
 
 jobs:
-  milestone-admin:
-    if: >-
-      ${{ contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association) &&
-          startsWith(github.event.comment.body, '/milestone ') }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          sparse-checkout: .github
-      - name: Geprüften Befehl ausführen
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 .github/blueprint/milestone_admin.py
+  blueprint:
+    uses: MarkusKeller8200/my-github-blueprint/.github/workflows/milestone-admin.yml@a6dff684921b10a12bf9f9681c56566357bcf2ba # v0.13.0-beta.7
+    with:
+      blueprint_ref: a6dff684921b10a12bf9f9681c56566357bcf2ba
+      blueprint_repo: MarkusKeller8200/my-github-blueprint

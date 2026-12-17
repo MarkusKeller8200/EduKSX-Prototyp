@@ -1,17 +1,8 @@
 name: release
 
-# GitHub-Blueprint (docs/GITHUB-ABLAUF.md): Tag v<Version> und GitHub-Release anlegen, sobald main eine freigegebene
-# Version enthält (Versionsdatei + Abschnitt im CHANGELOG), für die es noch keinen Tag gibt – erst wenn die in
-# .github/blueprint.toml → release_nach genannten Workflows für diesen Commit grün sind. Läuft bei jedem Push:
-# so entsteht das Release auch, wenn erst ein nachgeschobener Commit (z. B. Formatkorrektur) grün wird.
-# Gibt es den Tag schon, endet der Lauf nach wenigen Sekunden (Developer Release).
-# Von Hand: Run workflow (z. B. nach einer Korrektur) oder mit «nachtragen» rückwirkende Tags aus der
-# konfigurierten Datei anlegen.
-# Release-Dateien ([release_dateien], z. B. Installer einer Desktop-Anwendung): Artefakte der release_nach-Läufe werden
-# angehängt, mit SHA256SUMS.txt und optional VirusTotal-Prüfung. Optional verschwinden nach einer finalen Version die
-# Release-Einträge ihrer Vorabversionen (versionierung.vorabversionen_aufraeumen; Tags bleiben).
-# Release-Regel (#120): eine finale Version erst, wenn ihr Meilenstein «X.Y.Z – …» keine offenen Issues mehr hat und
-# keines auf «_3 Beta-Test» steht; danach Meilenstein schliessen und den nächsten anlegen. DEV-Versionen: nie ein Release.
+# GitHub-Blueprint (#165): Aufruf des Workflows «release.yml» des Blueprints statt einer Kopie ([aktualisieren]
+# workflows_als = "referenz"). Nicht von Hand ändern: Auslöser, Rechte und Version kommen aus dem Blueprint,
+# den neuen Stand bringt der Update-PR.
 on:
   push:
     branches: [main]
@@ -24,25 +15,15 @@ on:
 
 permissions:
   contents: write
-  actions: write # Läufe lesen (release_nach) und Workflows aus nach_release starten
-  issues: write # Release-Regel (#120): Meilenstein prüfen, nach dem Release schliessen und den nächsten anlegen
-
-concurrency:
-  group: release
-  cancel-in-progress: false
+  actions: write
+  issues: write
 
 jobs:
-  release:
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-      - name: Tag und Release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          VIRUSTOTAL_API_KEY: ${{ secrets.VIRUSTOTAL_API_KEY }} # nur mit [release_dateien] virustotal = true
-        run: python3 .github/blueprint/release.py github-release --sha "$GITHUB_SHA" ${{ inputs.nachtragen && '--nachtragen' || '' }}
+  blueprint:
+    uses: MarkusKeller8200/my-github-blueprint/.github/workflows/release.yml@a6dff684921b10a12bf9f9681c56566357bcf2ba # v0.13.0-beta.7
+    with:
+      blueprint_ref: a6dff684921b10a12bf9f9681c56566357bcf2ba
+      blueprint_repo: MarkusKeller8200/my-github-blueprint
+      nachtragen: ${{ inputs.nachtragen == true }}
+    secrets:
+      VIRUSTOTAL_API_KEY: ${{ secrets.VIRUSTOTAL_API_KEY }}

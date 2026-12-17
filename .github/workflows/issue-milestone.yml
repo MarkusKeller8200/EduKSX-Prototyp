@@ -1,7 +1,8 @@
 name: issue-milestone
 
-# GitHub-Blueprint: neue Issues ohne Meilenstein nach Label der Sammlung zuordnen
-# (fehler → Fehler, verbesserung → Verbesserungen, funktion → Funktionen; anpassbar in .github/blueprint.toml).
+# GitHub-Blueprint (#165): Aufruf des Workflows «issue-milestone.yml» des Blueprints statt einer Kopie ([aktualisieren]
+# workflows_als = "referenz"). Nicht von Hand ändern: Auslöser, Rechte und Version kommen aus dem Blueprint,
+# den neuen Stand bringt der Update-PR.
 on:
   issues:
     types: [opened]
@@ -11,16 +12,8 @@ permissions:
   issues: write
 
 jobs:
-  assign:
-    if: ${{ github.event.issue.milestone == null }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 3
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          sparse-checkout: .github
-      - name: Meilenstein setzen
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 .github/blueprint/issue_milestone.py
+  blueprint:
+    uses: MarkusKeller8200/my-github-blueprint/.github/workflows/issue-milestone.yml@a6dff684921b10a12bf9f9681c56566357bcf2ba # v0.13.0-beta.7
+    with:
+      blueprint_ref: a6dff684921b10a12bf9f9681c56566357bcf2ba
+      blueprint_repo: MarkusKeller8200/my-github-blueprint
