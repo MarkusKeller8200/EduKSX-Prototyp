@@ -264,6 +264,10 @@ architektur_repo = "MarkusKeller8200/EduKSX-Architektur"
 # Abläufen aus AGENTS.md kommt immer.
 skills_quelle = "MarkusKeller8200/EduKSX-Registry"
 skills_gemeinsam = []
+# Abschnitt «Arbeitsweise» in CLAUDE.md: Grundsätze (Konzepte, Datenschutz, Bedienbarkeit, Geschwindigkeit,
+# Wartbarkeit), Tokenkosten, Rückfragen als Kachel mit Empfehlung und «Eigener Text», Issues erst nach Freigabe.
+# apply.py bzw. der Update-PR führt ihn zwischen den Marken «blueprint:arbeitsweise» nach.
+arbeitsweise = true
 
 [betrieb]
 # Projekteigenheit: bewusst keine DEV/TEST/PROD-Umgebungen – Prototypen laufen nur als Testseiten auf GitHub Pages
@@ -284,6 +288,10 @@ von_hand_erledigt = ["release_immutability", "push_limit", "auto_close_issues", 
 # «Projekte» nachführt. Secret BLUEPRINT_MELDE_TOKEN (nur my-github-blueprint, «Contents: Read and write») oder
 # BLUEPRINT_ADMIN_TOKEN mit Zugriff auf den Blueprint; private Repositorys melden ohne Namen.
 melden = true
+# Bewusste Abweichungen mit Begründung (#169): Kennung aus von_hand.py oder Einstellung «abschnitt.schluessel» →
+# Begründung. Erscheinen auf der Seite «Repository-Einstellungen» als bewusste Ausnahme; ein Schalter «von Hand» gilt
+# dann nicht mehr als offen. Z. B. { release_immutability = "Beta-Installer werden ersetzt", "actions.sha_pinning" = "…" }
+abweichungen = {}
 
 [workflows]
 # Meilensteine per Kommentar /milestone … auf einem Admin-Issue verwalten
@@ -306,6 +314,10 @@ oidc_claims = []                  # leer = Standard-Subject; z. B. ["repo", "con
 [pages]
 aktiv = false                     # GitHub Pages über Workflow pages.yml (Ordner «site» bzw. «docs»)
 ordner = "docs"
+# Unterseite «Repository-Einstellungen» (einstellungen.html, #169): Einstellungen nach den Blueprint-Vorgaben, bewusste
+# Ausnahmen und offene Abweichungen; pages.yml erzeugt sie bei jedem Deploy, nach Änderungen an dieser Datei bzw. einem
+# Update und monatlich. Die Seite ist öffentlich, auch bei privaten Repositorys. false = keine Seite.
+einstellungen = true
 
 [sicherheit]
 dependabot_warnungen = true
@@ -471,3 +483,27 @@ pakete = []
 # braucht der vcs-Eintrag in composer.json den Paketnamen («"name": "eduksx/core"»).
 pakete = []                       # z. B. ["eduksx/core"] oder ["@eduksx/ui"]
 intervall = "weekly"              # "daily", "weekly" oder "monthly"
+
+[test_ausrollen]
+# Optional (#155): Test-Stacks auf einem eigenen Server mit Komodo nach dem Push eines Test-Images sofort ausrollen.
+# Erzeugt den wiederverwendbaren Workflow test-ausrollen.yml; eigene Workflows rufen ihn nach dem Push auf
+# (uses: ./.github/workflows/test-ausrollen.yml). apply.py legt die Umgebung «test» (nur main) mit den Variablen
+# KOMODO_URL und KOMODO_TEST_STACKS an. Das Secret KOMODO_WEBHOOK_SECRET (Umgebung «test») setzt nur die
+# Eigentümerin bzw. der Eigentümer; fehlt es, endet der Job grün mit Hinweis. Nur Stacks mit «-test» im Namen.
+aktiv = false
+url = ""                          # Adresse von Komodo, z. B. "https://komodo.example.ch" (nur https)
+stacks = []                       # Namen bzw. IDs der Test-Stacks, z. B. ["projekt-test-app"]
+branch = "main"                   # Branch, den die Stacks in Komodo erwarten (Feld «ref» der Webhook-Nachricht)
+
+[container]
+# Container-Images (#166): Workflow container.yml baut je Modul ein Image, pusht es nach ghcr.io, signiert es mit cosign
+# (ohne Schlüssel, über OIDC) und hängt einen Herkunftsnachweis an; Pull Requests bauen nur und prüfen, dass das Image
+# nicht als root läuft. Ein Image je Modul bleibt das Konzept; gemeinsam ist das Basis-Image.
+aktiv = false
+# Dieses Repository baut das gemeinsame Basis-Image: apply.py legt docker/basis/ an (Dockerfile mit eigenem Benutzer
+# «app», Healthcheck, Entrypoint für web, worker, scheduler) → ghcr.io/<owner>/<repo>-basis. Andere Projekte bauen mit
+# «FROM ghcr.io/<owner>/<repo>-basis@sha256:…» darauf auf und setzen nur WEB_BEFEHL, WORKER_BEFEHL, SCHEDULER_BEFEHL.
+basis = false
+# Module, z. B. [{ name = "web", dockerfile = "Dockerfile", kontext = "." }] → ghcr.io/<owner>/<repo>-web
+images = []
+signieren = true                  # cosign-Signatur und Herkunftsnachweis bei jedem Push (nicht bei Pull Requests)

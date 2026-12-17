@@ -1,10 +1,8 @@
 name: Fremdkomponenten prüfen
 
-# GitHub-Blueprint (aus TagStudio): monatlich prüfen, ob sich verwendete Bibliotheken, Werkzeuge und Vorlagen geändert
-# haben (neue Version, Lizenzwechsel, archiviertes Repository). Liste: [fremdkomponenten] datei in
-# .github/blueprint.toml (Standard docs/third-party.json; anlegen mit «python3 .github/blueprint/third_party.py --erfassen»).
-# Änderungen kommen in ein Issue «Fremdkomponenten: Änderungen prüfen», das aktualisiert statt doppelt angelegt wird.
-# Ohne [fremdkomponenten] aktiv = true passiert nichts.
+# GitHub-Blueprint (#165): Aufruf des Workflows «fremdkomponenten.yml» des Blueprints statt einer Kopie ([aktualisieren]
+# workflows_als = "referenz"). Nicht von Hand ändern: Auslöser, Rechte und Version kommen aus dem Blueprint,
+# den neuen Stand bringt der Update-PR.
 on:
   schedule:
     - cron: "23 5 1 * *" # am 1. jedes Monats
@@ -21,14 +19,8 @@ permissions:
   issues: write
 
 jobs:
-  check:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Fremdkomponenten prüfen
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 .github/blueprint/third_party.py
+  blueprint:
+    uses: MarkusKeller8200/my-github-blueprint/.github/workflows/fremdkomponenten.yml@a6dff684921b10a12bf9f9681c56566357bcf2ba # v0.13.0-beta.7
+    with:
+      blueprint_ref: a6dff684921b10a12bf9f9681c56566357bcf2ba
+      blueprint_repo: MarkusKeller8200/my-github-blueprint

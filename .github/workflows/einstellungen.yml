@@ -1,12 +1,8 @@
 name: Einstellungen anwenden
 
-# GitHub-Blueprint: Repository-Einstellungen aus .github/blueprint.toml auf GitHub setzen (Merge-Optionen, Topics,
-# Rulesets, Actions-Richtlinie, Dependabot, Sicherheitsmeldungen, Labels, Meilensteine). Keine Durchsetzung nach
-# Zeitplan: läuft nur, wenn blueprint.toml auf main geändert wird, oder von Hand (Actions → «Einstellungen anwenden»).
-# Verwendet apply.py --nur-github aus dem Blueprint-Stand in .github/blueprint/VERSION.
-# Braucht das Secret BLUEPRINT_ADMIN_TOKEN (Fine-grained PAT, nur dieses Repository, «Administration: Read and write»,
-# «Issues: Read and write»); der GITHUB_TOKEN darf keine Einstellungen ändern. Ohne Secret: nur ein Hinweis.
-# Ausschalten: [einstellungen] workflow = false in .github/blueprint.toml.
+# GitHub-Blueprint (#165): Aufruf des Workflows «einstellungen.yml» des Blueprints statt einer Kopie ([aktualisieren]
+# workflows_als = "referenz"). Nicht von Hand ändern: Auslöser, Rechte und Version kommen aus dem Blueprint,
+# den neuen Stand bringt der Update-PR.
 on:
   workflow_dispatch:
     inputs:
@@ -21,21 +17,12 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: einstellungen
-  cancel-in-progress: false
-
 jobs:
-  anwenden:
-    if: ${{ !github.event.repository.is_template }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Einstellungen anwenden
-        env:
-          GH_TOKEN: ${{ secrets.BLUEPRINT_ADMIN_TOKEN }}
-          PROBELAUF: ${{ inputs.probelauf && '1' || '' }}
-        run: python3 .github/blueprint/einstellungen.py
+  blueprint:
+    uses: MarkusKeller8200/my-github-blueprint/.github/workflows/einstellungen.yml@a6dff684921b10a12bf9f9681c56566357bcf2ba # v0.13.0-beta.7
+    with:
+      blueprint_ref: a6dff684921b10a12bf9f9681c56566357bcf2ba
+      blueprint_repo: MarkusKeller8200/my-github-blueprint
+      probelauf: ${{ inputs.probelauf == true }}
+    secrets:
+      BLUEPRINT_ADMIN_TOKEN: ${{ secrets.BLUEPRINT_ADMIN_TOKEN }}
