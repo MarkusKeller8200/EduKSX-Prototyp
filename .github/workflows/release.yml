@@ -20,9 +20,9 @@ permissions:
 
 jobs:
   blueprint:
-    uses: MarkusKeller8200/my-github-blueprint/.github/workflows/release.yml@a6dff684921b10a12bf9f9681c56566357bcf2ba # v0.13.0-beta.7
+    uses: MarkusKeller8200/my-github-blueprint/.github/workflows/release.yml@dcf3120401935e9500147cf4f046bea722efb3e0 # v0.15.0
     with:
-      blueprint_ref: a6dff684921b10a12bf9f9681c56566357bcf2ba
+      blueprint_ref: dcf3120401935e9500147cf4f046bea722efb3e0
       blueprint_repo: MarkusKeller8200/my-github-blueprint
       nachtragen: ${{ inputs.nachtragen == true }}
     secrets:
