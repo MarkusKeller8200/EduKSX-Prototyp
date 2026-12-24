@@ -21,8 +21,8 @@ permissions:
 
 jobs:
   blueprint:
-    uses: MarkusKeller8200/my-github-blueprint/.github/workflows/branch-aufraeumen.yml@a6dff684921b10a12bf9f9681c56566357bcf2ba # v0.13.0-beta.7
+    uses: MarkusKeller8200/my-github-blueprint/.github/workflows/branch-aufraeumen.yml@038c3dc518aa59e070747bd513dcc77a5445d10b # v0.17.0-beta.1
     with:
-      blueprint_ref: a6dff684921b10a12bf9f9681c56566357bcf2ba
+      blueprint_ref: 038c3dc518aa59e070747bd513dcc77a5445d10b
       blueprint_repo: MarkusKeller8200/my-github-blueprint
       probelauf: ${{ inputs.probelauf == true }}

@@ -17,6 +17,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- **Blueprint 0.17.0-beta.1 übernommen (24.12.2026):** von 0.13.0-beta.7. Workflows auf dem neuen Stand, Regeln für
+  KI-Agenten in `AGENTS.md`, `docs/GITHUB-ABLAUF.md` nach der neuen Vorlage, gemeinsame Skills aus EduKSX-Registry,
+  neue Einstellungen mit Vorgabewert. `[pages] ordner` steht auf «site», der leere Abschnitt `[renovate]` entfällt.
 - **Blueprint 0.11.0 übernommen (11.12.2026, #144):** neue Prüfsummen-Datei `.github/blueprint/DATEIEN`, neue
   Einstellungen `release_workflow`, `eigene_dateien` und `[renovate]` mit Vorgabewert; `pruefungen.yml` bleibt mit
   dem neueren `setup-node` v7.2.0.

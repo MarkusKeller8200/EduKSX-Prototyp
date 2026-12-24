@@ -8,6 +8,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
   schedule:
     - cron: "17 4 * * 1" # montags: findet neu bekannte Muster auch ohne Änderung
   workflow_dispatch:
@@ -20,9 +21,9 @@ permissions:
 
 jobs:
   blueprint:
-    uses: MarkusKeller8200/my-github-blueprint/.github/workflows/codeql-erweitert.yml@a6dff684921b10a12bf9f9681c56566357bcf2ba # v0.13.0-beta.7
+    uses: MarkusKeller8200/my-github-blueprint/.github/workflows/codeql-erweitert.yml@038c3dc518aa59e070747bd513dcc77a5445d10b # v0.17.0-beta.1
     with:
-      blueprint_ref: a6dff684921b10a12bf9f9681c56566357bcf2ba
+      blueprint_ref: 038c3dc518aa59e070747bd513dcc77a5445d10b
       blueprint_repo: MarkusKeller8200/my-github-blueprint
     secrets:
       BLUEPRINT_ADMIN_TOKEN: ${{ secrets.BLUEPRINT_ADMIN_TOKEN }}
