@@ -36,6 +36,17 @@ Schliessen erst nach «getestet ok» bzw. abgehakter Testliste.
 Neueste oben. Je Sitzung: Datum und Zeit, Thema, umgesetzte Issues, Entscheide (mit Datum), Offenes. Ältere Sitzungen
 gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 
+### Sitzung 2026-12-24 – Blueprint 0.17.0-beta.1
+
+Blueprint von 0.13.0-beta.7 auf 0.17.0-beta.1 nachgeführt, ohne Konflikte.
+
+| Punkt | Status |
+|---|---|
+| Update angewendet, `tools/pruefen.py` grün | Erledigt |
+| Secret `BLUEPRINT_ADMIN_TOKEN` erneuern: GitHub lehnt es ab (401), darum kam das Update von Hand statt über den Workflow | Offen |
+| Überholten Pull Request #154 (0.15.0) schliessen | Offen |
+| Meilenstein «0.2.0» braucht einen Kurztext (Regel M2) | Offen |
+
 ### Sitzung 2026-12-15 – Prototyp EduKSX-Licence (Lizenzportal), #148
 
 Klickbare Demo-Ansicht des Lizenzportals der Schule (`edu-license-portal`) als `prototypen/lizenzportal/` (0.1.0),

@@ -1,30 +1,33 @@
 # Blueprint-Dateien in diesem Projekt (apply.py, #139) – nicht von Hand ändern; eigene Anpassungen in
 # [aktualisieren] eigene_dateien eintragen. Je Zeile: SHA-256 des Blueprint-Stands, auf dem die Datei beruht
-# (Zeilenenden LF, «-» = unbekannt), Status, Pfad. ok = aktueller Stand · offen = neuer Stand nicht übernommen
+# (Zeilenenden LF, Workflows ohne Action-Stände, «-» = unbekannt), Status, Pfad. ok = aktueller Stand · offen = neuer Stand nicht übernommen
 # (Konflikt, Workflow ohne Recht) · eigen = bewusst selbst gepflegt
+e22cd8426d587d592266d811fcd2cd24f3a7766a52bc54518e7997d2c5421830  ok  .claude/skills/github-ablauf/SKILL.md
 ec47b963fdcb1a018f3d174c2e468e559bc3396b9d3c6a7f5e56c9006087fbb2  ok  .github/blueprint/MILESTONE-ADMIN.md
 cce0457eb31a0a8eed59f65dc9161369e40522ac6d5ed47a367729dd8c10b7c5  ok  .github/blueprint/aktualisieren.py
-cc57113ba9fb0978cdeea5dd80c8845ea13ad3271237201501873ee54406d2c4  ok  .github/blueprint/ci_plan.py
+b1b49110a9f1d8d1d2dcc5feba35beb6c38a3c12e02117a813f40544bf2ecb63  ok  .github/blueprint/ci_plan.py
 33e95054bd5f2626304b5f1a57e04e9eaf3060cc1e7324148a280a67598a50ad  ok  .github/blueprint/codeql_issues.py
-e9ac7bfdc474c3c84469d5d59adefebc40b2759d053f762590a9214574362959  ok  .github/blueprint/einstellungen.py
+1d00243789d577ec0c69ba954512f9d8d6dbcbc48599019d76667a4fd21cd650  ok  .github/blueprint/einstellungen.py
 d2ae79a7178509f21979c08f2afa4850c87975e5d5a82d6b0cdefd7d93611c8f  ok  .github/blueprint/formatieren.py
 326be55e3f3216b80446d2259fbf62257d5a2c11424e086dacbc955824cf7cee  ok  .github/blueprint/issue_milestone.py
-7446883aad9f021d737a4d2f7b497d251b35d869c2661ccb918bef8050c88277  ok  .github/blueprint/issue_status.py
-43d159001f8fd973f5e6e6878076535e625138eea5479a8685778bd1dd309207  ok  .github/blueprint/konformitaet.py
+102b72d2dd644770de8ea7b5e58cb2822535c7e7a130b8d99a941f4c045e0f29  ok  .github/blueprint/issue_status.py
+85cf69e2091240785700afef7a50fbf007c1b43cb3dfac147da6c0c67d5d502c  ok  .github/blueprint/konformitaet.py
 7936ca3bb662a7efec3fc9076f8241e965e27196ea9b0b8fb9a695178ded028d  ok  .github/blueprint/milestone_admin.py
-ef942017446ac23c74165c2f66f252933be2a0eb7820eb241267d707b554308f  ok  .github/blueprint/release.py
+88f80b5617c52ebaf253daadac8493ae4a2c444afae7fc1a36c82819a8ffe6d6  ok  .github/blueprint/release.py
 f865c11811626db28c642cbb7e873abbb21f862094f3a310f506a169bd89e501  ok  .github/blueprint/test_annotations.py
-b79a0bca700cd60a59fc83d47ecf8da2f1b40be93a1a6ab74e2a8e727d08c437  ok  .github/blueprint/third_party.py
-f97c08a1c0429f5e00ef4a664e3f0df4632490b3d5a2250b1b397e4677096f2e  ok  .github/blueprint/von_hand.py
+4bb6ad0e3c56d2bd9f113a7233bd766e33da173c7486c7cc0bb4189a55be4a4f  ok  .github/blueprint/third_party.py
+b9afd62c181bf00673ad69ee969da646269b058a306cd8dcde33df1c79f35451  ok  .github/blueprint/von_hand.py
 e4831456c0da3b90497685c086306db8feb211d60e8e69d62ba30baebf8097f0  ok  .github/blueprint/vorlagen_bereinigen.py
-d45f52c4858f661e49308b167e7ecf308902fb9484538e1f184e4bce3299c640  ok  .github/workflows/blueprint-aktualisieren.yml
-5aca4aecadab6bf8c0c493cfc6d88898216505a64cb846772aff5837fb3af1ce  ok  .github/workflows/branch-aufraeumen.yml
-9ab9c5cb100171dec13862f471c52f839992499ef55fe4c9ce8c2d330b308027  ok  .github/workflows/codeql-erweitert.yml
-895f44734b48d2aded3771f531c1b3a8ffaaea5e81cf52036306fe38db6f72e0  ok  .github/workflows/einstellungen.yml
-9302661fe9328c09268d6f3d1787ccf999bb97c929f567c0e0f290e210edc87e  ok  .github/workflows/fremdkomponenten.yml
-691443a367d9342727e6473b43171a2f7d8f51245ee1389dbf40f60989bcfcfd  ok  .github/workflows/issue-milestone.yml
-b9b27a486e0d097892f1ffd29e9c2de64410c283319f86b9aa83718659baf8db  ok  .github/workflows/issue-status.yml
-351257bce2d3338f5b57aab08515ea512351646bdf39fed84370c6e7d8a9655d  ok  .github/workflows/konformitaet.yml
-c25aa4d3ed5e584224d3c121a67a48bdf78a0aa8017812feb22cb8ce7b35e4f2  ok  .github/workflows/milestone-admin.yml
-523a8cea1ed0dc618912a8c55bc1544a65b74326844c3f8976397364a19351b2  ok  .github/workflows/pruefungen.yml
-61c3606b9ca1239ea1295f8f194fddce9fc19440675df00287f749cfe6adddd0  ok  .github/workflows/release.yml
+12f816c53cfe45beb424afef5254d3d0c32cc149704be79610582d2352ecfdbb  ok  .github/blueprint/werkzeuge.toml
+494bfa8070efb182a52602eec2b24a1f286a5ff26ddc77868b56b35b445a910a  ok  .github/workflows/blueprint-aktualisieren.yml
+bac54c77dbd71366c4e6025f66976ae3a111c7b0a3ed3fea3e721ff980b00dc5  ok  .github/workflows/branch-aufraeumen.yml
+a36b1f20bc2aaa0dd68219f9ceec1e295a280834043bce753d7b9868b4a2bcb0  ok  .github/workflows/codeql-erweitert.yml
+53cbec7de1115d7738801c6155e265c334326dfcc38774e585f9a41f5d541643  ok  .github/workflows/einstellungen.yml
+ad3af34315a0149e762183103a57677e6ee4bf39985bc4ba4a0789ac8cb2f2e5  ok  .github/workflows/fremdkomponenten.yml
+0a5095419f077513c5a3feb6d570e218a7294206c83dce08d01dc2c675fb9bb5  ok  .github/workflows/issue-milestone.yml
+bddd89d72fec0dc318c9357e2ae824d4285a233b109d02e6cfb216d6d705de93  ok  .github/workflows/issue-status.yml
+a005da6c31cfd9190644c559e8723f9aee1cabebe5d34d780207eb1aa2fddb09  ok  .github/workflows/konformitaet.yml
+03a488e0ae5df98d8bb12b1501f22854fae2c75e91feeecb23eb848c2274aec0  ok  .github/workflows/milestone-admin.yml
+1b03b3bd5dbbdb59b31d9d5e175d5c1f8a05c4b7edaa66aeb0f4b81987b3f288  ok  .github/workflows/pruefungen.yml
+db5fcbdbcca9b8a820e2c4d2f511f18993aa6d30cd32f7601dd579fc62907535  ok  .github/workflows/release.yml
+64ea78445d73804a3f1a1ace893c0b912ed979142bc23fb9205866cc39d169db  ok  docs/GITHUB-ABLAUF.md
