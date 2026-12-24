@@ -43,9 +43,12 @@ Blueprint von 0.13.0-beta.7 auf 0.17.0-beta.1 nachgeführt, ohne Konflikte.
 | Punkt | Status |
 |---|---|
 | Update angewendet, `tools/pruefen.py` grün | Erledigt |
-| Secret `BLUEPRINT_ADMIN_TOKEN` erneuern: GitHub lehnt es ab (401), darum kam das Update von Hand statt über den Workflow | Offen |
-| Überholten Pull Request #154 (0.15.0) schliessen | Offen |
-| Meilenstein «0.2.0» braucht einen Kurztext (Regel M2) | Offen |
+| Secret `BLUEPRINT_ADMIN_TOKEN` erneuert und EduKSX-Prototyp beim Token unter «Repository access» ergänzt; «Einstellungen anwenden» ohne Fehler | Erledigt |
+| Update gemergt (#155), überholten Pull Request #154 (0.15.0) geschlossen | Erledigt |
+| Meilenstein heisst neu «0.2.0 – Neue Prototypen» (Entscheid 24.12.2026, Regel M2) | Erledigt |
+
+Hinweis: «Einstellungen anwenden» endet auch dann grün, wenn Einstellungen scheitern. Darum die Zusammenfassung im
+Protokoll lesen.
 
 ### Sitzung 2026-12-15 – Prototyp EduKSX-Licence (Lizenzportal), #148
 
