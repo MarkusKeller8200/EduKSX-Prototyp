@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   blueprint:
-    uses: MarkusKeller8200/my-github-blueprint/.github/workflows/issue-status.yml@038c3dc518aa59e070747bd513dcc77a5445d10b # v0.17.0-beta.1
+    uses: MarkusKeller8200/my-github-blueprint/.github/workflows/issue-status.yml@86c5391c25201801e459f14179ed4bdd0281603d # v0.17.0
     with:
-      blueprint_ref: 038c3dc518aa59e070747bd513dcc77a5445d10b
+      blueprint_ref: 86c5391c25201801e459f14179ed4bdd0281603d
       blueprint_repo: MarkusKeller8200/my-github-blueprint
